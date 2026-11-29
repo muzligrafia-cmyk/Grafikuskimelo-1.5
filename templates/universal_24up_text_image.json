@@ -1,0 +1,123 @@
+{
+  "id": "universal_24up_text_image",
+  "display_name": "24-up Universal text + image (64.5 x 33.8)",
+  "design_width": 64.5,
+  "design_height": 33.8,
+  "clearance": 0.0,
+  "_comment": "24-up Universal size. Left 70% is free text, centred both ways in its box: it wraps onto up to four lines, shrinks as a block if it still does not fit, and the block stays in the middle however many lines it is; right 30% is any artwork - picture, SVG or a barcode from a client sheet - fitted without cropping. A 0.5 pt divider between them, inset 2 mm top and bottom. NOTE: the artwork box is 15.35 mm wide - too narrow for a client barcode, which must print at 34.572 mm to scan. Use pictures here; the app warns if a barcode is dropped in.",
+  "rule_width": 0.176,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [
+    {
+      "name": "divider",
+      "x1": 45.15,
+      "y1": 2.0,
+      "x2": 45.15,
+      "y2": 31.8
+    }
+  ],
+  "elements": [
+    {
+      "name": "text",
+      "type": "text_block",
+      "source": "column:text",
+      "font": "acumin_text",
+      "size": 18.0,
+      "align": "center",
+      "anchor_x": 22.58,
+      "baseline_y": 6.74,
+      "leading": 6.35,
+      "max_width": 40.15,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "wrap": true,
+      "max_lines": 4,
+      "min_size": 7.0,
+      "valign": "center",
+      "box_y": 2.5,
+      "box_h": 28.8
+    },
+    {
+      "name": "artwork",
+      "type": "vector",
+      "source": "column:image",
+      "x": 47.15,
+      "y": 2.0,
+      "w": 15.35,
+      "h": 29.8,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "24-up Universal text + image (64.5 x 33.8)",
+    "id": "universal_24up_text_image",
+    "width": 64.5,
+    "height": 33.8,
+    "padding": 2.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "h",
+      "sizes": [
+        0.7,
+        0.30000000000000004
+      ],
+      "children": [
+        {
+          "kind": "cell",
+          "type": "multiline",
+          "name": "Text",
+          "text": "",
+          "font": "regular",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 4,
+          "first_word_break": false,
+          "padding": 2.5,
+          "size_cap": null
+        },
+        {
+          "kind": "cell",
+          "type": "artwork",
+          "name": "Image",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": null,
+          "size_cap": null
+        }
+      ],
+      "borders": [
+        {
+          "width": 0.5,
+          "color": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

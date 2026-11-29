@@ -1,0 +1,425 @@
+Sárga
+Ciánkék
+Magenta
+Piros
+Zöld
+Kék
+Fehér
+Egyfajta matrica oldalanként
+Folytatólagos matricakiosztás
+Nincs
+Címkék közös élein
+Minden címke körül
+Közép
+Bal
+Jobb
+Alsó
+Felső
+Egyéni
+Minden fájl
+Képek
+Grafika
+Vonalkód PDF
+Táblázatok
+Nyelv
+Matrica hozzáadás
+Tallózás
+PDF-ből
+Másolatok
+Blokk színe
+  vagy C, M, Y, K
+Mégsem
+Okésos
+hagyd üresen egy teljes ívhez ({n})
+ez nem egy szám, aranyom.
+legyen már legalább 1, pls.
+{count} címke = 1 oldal
+{count} címke = {pages} oldal
+Vonalkód PDF megnyitása
+Válassz vonalkódot
+ Ez a vonalkód 
+Jelölj ki egy oldalt, hogy lásd a vonalkódját.
+Kézi kijelölés
+Használd ezt a vonalkódot
+Oldal olvasása...
+Ez nemtom mi, de nem vonalkód PDF.
+Hát ezt nem tudtam beolvasni sajna.
+{pages} oldal, {articles} különböző tétel(ek).
+  
+Tétel {article}\n{description}\nMennyiség {quantity}   ·   {date}
+Adatmátrix beolvasása...
+Az előnézethez kell a pypdfium2 (szólj Müzlinek).
+Adatmátrix: Nem lehetett beolvasni.
+Adatmátrix: 
+Az adatmátrix szerint:  tétel {article}  ·  mennyiség {quantity}  ·  EAN {ean}  ·  célállomás {destination}
+Nem tudtam bevenni a vonalkódot
+Olvasd be a vonalkódot kézzel
+Oldal
+Nagyítás
+−
+Igazítás
++
+Ctrl+görgővel (is) tudsz zoomolni. Kattints és húzz egy négyszöget egy vonalkód köré; automatikusan felismeri annak a határait.
+Nincs semmi kijelölve.
+Használd ezt a felületet
+Hiányzó könyvtár
+A manuális kijelöléshez szükség van pypdfium2 és pillow modulokra (szólj Müzlinek).
+Ezt az oldalt nem tudtam megnyitni
+Nem tudtam megrajzolni ezt az oldalt
+Semmit sem találok a kijelölésben, kérlek, próbáld újra a grafika körül
+Kijelölve {w:.1f} x {h:.1f} mm  (grafika automatikusan behatárolva, egy 1 mm-es margóval)
+Kizárólag kompatibilis matricák mutatása
+Szerkesztés
+Törlés
+Kiválasztás
+?
+1 cella  {w:g} x {h:g} mm
+{cells} cella  {w:g} x {h:g} mm
+Biztos törölni szeretnéd ezt a szegény papírt? :(
+"{name}" eltávolításra kerül a listából.\n\nKorábba elmentett munkák, amik használták, szólni fognak, mikor megnyitod őket, és másik papírt kell hozzájuk választani. Ezt nem lehet visszavonni.
+Nem lehetett törölni
+Nevezd el ezt a kiosztást
+ A papír 
+Oldalméret
+ A matricák 
+Automatikus méretkalkuláció
+ Margók - ha van a vignetták körül bárhol extra üres csík 
+Ugyanaz mind a négy élnél
+ Ritkán van használva 
+A legtöbb előre riccelt, íves vignettán nincs a matricák között rés, sem lekerekített sarkok.\nEzeket hagyd 0 értéken, hacsak a tiéd nem másfajta.
+Papírminta törlése
+Papírminta mentése
+Ezt valahogy nem tudtam kikalkulálni
+Legalább egy oszlopnak és egy sornak lennie kell, mucika
+{n} matrica oldalanként.
+{axis}: pontosan illeszkedik ({total:g} mm).
+{axis}: {diff:.2f} mm üres papír maradt ({total:g} mm van elhasználva a {page:g} mm-ből).
+{axis}: túllóg az oldal méretén {diff:.2f} mm-el - az utolsó {unit} le fog vágódni.
+Nevezd el az oldalmintát / kiosztást, mielőtt elmentenéd.
+\n
+Ilyen már létezik
+Egy "{name}" nevű kiosztás már el van mentve.\n\nFelülírjuk?
+Nem tudtam menteni
+A Grafikuskímélő
+A betűtípusokat nem lehetett betölteni
+Néhány leírófájlt nem lehetett betölteni
+ 1.  Papír 
+Papírkiosztás
+Kiválasztás
+Új
+Minta
+Extra beállítások
+Matricaigazítás a cellában
+Több matrica illesztése egy cellába
+Vágóvonalak
+Részleges oldalhasználat
+ 2.  Matricák 
+Táblázat importálása
+Mintatáblázat létrehozása
+Új
+Szerkesztés
+Megkettőzés
+Eltávolítás
+▲
+▼
+ Előnézet 
+Hozz létre egy matricát, hogy legyen miről előnézetet generálnia a programnak.
+◀
+▶
+ 3.  Mentés 
+Mentés
+Megnyitás
+Még nincs itt matrica
+PDF generálás
+Nem található papírminta
+1 cella: {w:g} x {h:g} mm
+{cells} cella: {w:g} x {h:g} mm
+Címke: {w:g} x {h:g} mm
+{across} x {down} címke cellánként
+1 matrica / 1 oldal
+{total} matrica oldalanként
+Ez a matrica túl nagy ehhez az oldalhoz
+Egy matrica sem illeszkedik erre a papírra
+   ·   
+Ez a matrica nem fog elférni
+Szín
+Nincs kiválasztott minta
+{n} címke  ->  {pages} oldal, {labels} vignetta
+közép
+{n} (ív)
+Matricák eltávolítása?
+A kijelölt {n} matrica eltávolítása?
+Papírváltás?
+"{design}" nem alkalmas a "{paper}" kiosztásához, így a matrica változni fog. A {n} matrica alább az előző kiosztáshoz voltak létrehozva.\n\nBenn maradnak a listában, de az adatmezőik nem biztos, hogy egyezni fognak. Mentsd el a jelenlegi beállításaid, hogy később újra használhasd, mielőtt mintát váltasz.
+Igen, papírtípus váltása
+Igen, de előbb ments egyet
+Nem, maradok ennél a papírnál
+Túl nagy a(z) {paper} ívhez ({w:g} x {h:g} mm cellák)
+Nincs több papírkiosztás minta. Készíts egy újat.
+"{name}" törlésre került.
+Kiosztás elmentve
+"{name}" elmentve és az első lesz a listában innentől. \n\nMég nincs hozzá matricaminta, így nem tudsz létrehozni rá semmit, amíg nem készül vele kompatibilis matrica.
+Nincs minta
+Válassz ki egy mintát először - az oszlopok ettől függnek.
+Üres táblázat mentése ehhez a matricához
+Ez a fájl nyitva van Excelben, csukjad befelé, és utána tudok vele foglalkozni.
+Valamiért nem tudtam megírni a táblázati fájlt
+Kész a táblázatod, kétezer Ft lesz, báttya
+Elmentve ezekkel az oszlopokkal:\n\n   {columns}\n\nTöltsd fel, aztán töltsd vissza ide.\n\nMegnyissuk egyből?
+Nem tudtam beolvasni a fájlt
+Nincs mit importálni
+Ebben a fájlban nincsenek adatsorok
+Jelenlegi matricák lecserélése?
+Ez le fog cserélni {n} matricát, ami a listában van.\n\nMegjelöljük, Vágó úr?
+Valami nem teljesen kóser a táblázatodban
+Néhány fájlt nem találtam
+A táblázat működött, de az alábbi adatok hiányoznak:\n\n
+szöveg
+{n} matrica: {field} nem lett megadva
+{n} matrica: {file} nem található
+{n} matrica: {file} egy öregebb verzióval készült, és egy cseppet kicsi lesz nyomtatásban. Töröld ki innen, és válaszd ki újra a PDF-ből beolvasóval.
+{n} matrica: ugyanaz az adatmátrix mint {other} (article {article}, destination {destination}). Ez direkt van?
+{n} matrica: ennek a dizájnnak {field} csak {w:g} mm a szélessége - egy beolvasható vonalkódnak minimum {min:g} mm-nek kell lennie. Használj egy képet inkább, vagy egy jobb dizájnt.
+Adj már hozzá legalább egy címkét.
+Nincs mit elmenteni
+Mentés
+Fájlokkal összecsomagolás
+{name} elmentve
+Csomagold be ezt a munkát
+Nem lehetett összecsomagolni
+{name} összecsomagolva {n} fájllal
+Hát ezt nem sikerült megnyitni
+papírminta "{name}"
+minta "{name}"
+Ennek egy része hiányzik
+ és 
+This job was saved with {what}, which is no longer here.\n\nThe stickers have been loaded, but check the paper and template at the top before making a PDF - what is selected now is not what the job was saved with.
+{name} megnyitva
+{n} oldal ennyiből: {total}
+Az előnézethez kell pypdfium2 és pillow (keresd meg Müzlit).
+Itt nincs semmi, ami generálható lenne
+Válassz egy mintát, mielőtt PDF-et generálnál.
+\n...és még {n}
+Pár dolog hiányzik
+{listing}\n\nElkészítsük a PDF-et mindenképp, úgy is, hogy ezek üresen maradnak?
+Damn, girl, ez aztán a mennyiség!
+Ez létrehoz {pages} oldalt és {labels} címkét.\n\nEz böszme sok papír. Tuti, hogy csináljuk?
+Valami félrecsúszott :( Próbáld újra?
+Létrehozva: {pages} oldal és {labels} matrica
+Eyo, kész vagyunk!
+{pages} oldal, {labels} matrica.\n\nElmentve ide:\n{path}\n\nA tartalmazó mappa megnyitása?
+munkák
+Nyelv
+Indítsd újra az alkalmazást hogy a nyelvi beállítások módosuljanak.
+Mi hol van a matricán:
+(Nincs előnézet)
+Matrica minta
+Kattints másikra váltáshoz!
+(Semmi)
+Keresztbe
+Oszlop
+Le
+sor
+Matrica szerkesztése
+Terméktípus
+Ablak
+Méret
+Ident
+Kép
+Vonalkód
+Betűstílus
+InStore neve
+Frame
+Projektnév
+Terméknév
+Típus
+Kód
+Szöveg
+Váltsunk nyelvet?
+Váltsunk {language} nyelvre?\n\nA szoftver automatikusan újraindul hozzá a választott nyelven.
+Üres
+Szöveg (egy sor)
+Szöveg (több sor)
+Kép
+Kép vagy vonalkód
+Közép
+Megnyitás...
+Visszavonás
+Újra
+Törlés
+Mező neve
+Betűtípus
+Félkövér
+Normál
+Háttér
+Haladó
+Vonal színe
+Előbb kattints egy cellára.
+Nem sikerült megnyitni
+Mentés így is?
+Mented így, ahogy van?
+Fix szöveg
+Fekete vagy fehér (a PM választ)
+A PM által választott szín
+Új terv
+Név
+Szélesség (mm)
+Magasság (mm)
+Kezdő felosztás
+oszlop x
+sor
+Létrehozás
+Ellenőrizd a számokat
+A szélesség, magasság, oszlopok és sorok csak számok lehetnek.
+Előbb adj nevet a tervnek.
+Adj nevet
+Sablonszerkesztő
+Mentés
+Mentés másként...
+Felosztás
+2 oszlop
+3 oszlop
+2 sor
+3 sor
+Toll: kattints egy határvonalra a megrajzoláshoz
+Terv
+Kattints egy cellára a kijelöléshez, Shift+kattintással többet is. Méretezéshez húzd a szaggatott vonalat. A felosztás, törlés és másolás a kijelölésre vonatkozik.
+Címke
+Kijelölt cella
+Tartalom
+Igazítás
+Sortörés az első szó után
+Sorok (legfeljebb)
+széles
+magas
+mm, vagy a szülő arányában %-kal
+Belső margó (mm)
+Szöveg legfeljebb (pt)
+Alapértelmezett belső margó az egész címkére
+Ahogy nyomtatásra kerül
+Névtelen
+Címketervek
+Itt nem szerkeszthető
+{name} elmentve. A matricakészítő a következő indításkor listázza.
+Előbb elmented ezt a tervet?
+Nem mentett változások
+{w:g} x {h:g} mm
+Ez az egész címke mérete, az Új tervnél állítható be.
+{n} cellának még nincs mezőneve.
+Az előnézet nem sikerült:
+Összevonás
+Kattints egy cellára a kijelöléshez, Shift+kattintással többet is. Méretezéshez húzd a szaggatott vonalat. A felosztás, törlés, másolás és összevonás a kijelölésre vonatkozik.
+Előbb jelölj ki két vagy több szomszédos cellát.
+Ezek a cellák különböző vágásokban vannak, ezért nem vonhatók össze. Törölj egyet, és méretezd át a másikat.
+Csak egymás melletti cellák vonhatók össze.
+Felosztás 2 oszlopra
+Felosztás 3 oszlopra
+Felosztás 2 sorra
+Felosztás 3 sorra
+A kijelölt cellák törlése
+A kijelölt cellák másolása
+A kijelölt cellák összevonása egybe
+Toll
+Toll: bekapcsolva kattints egy szaggatott vonalra a megrajzoláshoz. Kattints rá újra a törléshez.
+Szélesség
+A szélesség és magasság arányának megtartása
+Magasság
+mm, vagy a szülő %-a
+Előnézet
+Hozz létre egy új sablont a kezdéshez,\nvagy nyiss meg egyet.
+Ezek a cellák együtt nem alkotnak téglalapot, ezért nem vonhatók össze.
+Ez az alakzat nem vonható össze. Próbálj egyszerre kevesebb cellát összevonni.
+Kezdőlap
+Matricakészítés
+Sablonok
+Mit szeretnél csinálni?
+Válassz egyet. A felső fülekkel bármikor válthatsz.
+Matricaívek készítése
+Válassz papírt és tervet, add meg a matricákat, és kész a nyomdakész PDF.
+Sablon tervezése
+Rajzold meg egy címke elrendezését: szöveg, képek, vonalkódok.
+Mentett munka megnyitása
+Papír
+PDF
+Matricák
+Mentett munka vagy csomag megnyitása
+Munka megnyitása
+A papír, a terv és a matricák mentése későbbi megnyitáshoz
+Válassz papírt
+Válassz tervet
+Matricák hozzáadása
+{n} matrica
+Még nincs
+Elkészíthető
+Milyen papír van a nyomtatóban?
+Kattints arra az ívre, amelyik egyezik a tiéddel.
+{cells} db/ív  ·  {w:g} x {h:g} mm
+Papírelrendezés módosítása vagy törlése
+Olyan ív felvétele, amit a program még nem ismer
+Új papírelrendezés
+Melyik címketerv legyen?
+A nem illeszkedő tervek mutatása is
+Csak a(z) {paper} papírra illő tervek látszanak.
+{w:g} x {h:g} mm  ·  {n} db/ív
+Túl nagy ehhez a papírhoz ({w:g} x {h:g} mm)
+A terv módosítása a szerkesztőben
+Új terv készítése
+Megnyitja a szerkesztőt ennek a papírnak a matricaméretével
+Matrica hozzáadása
+Táblázat betöltése (lecseréli a listát)
+Betöltés
+Üres táblázat ennek a tervnek az oszlopaival
+A kijelölt matrica módosítása  (dupla kattintás)
+A kijelölt matricák másolása
+A kijelölt matricák törlése  (Del)
+Feljebb - a lista sorrendje az oldalak sorrendje
+Lejjebb
+Minden sor egy teljes ív abból a matricából, hacsak nem adsz meg példányszámot.  Módosításhoz kattints duplán egy sorra.
+Hogyan szeretnéd megadni a matricákat?
+Táblázat betöltése
+Minden sorból egy matrica lesz.
+Begépelés
+Egyenként, egy rajzzal arról, mi hova kerül.
+Nincs még táblázatod? Kérj egy üreset ehhez a tervhez
+Előző oldal
+Következő oldal
+Vágóvonalak, elhelyezés és a félig kitöltött oldalak kezelése
+Nyomtatási beállítások
+módosítva
+Még nincs olyan papírelrendezés, amelyen elég nagyok a matricák ehhez a tervhez. Vegyél fel egyet az Új papírelrendezéssel.
+{pages} oldal  ·  {labels} címke
+„{name}” elmentve. Még nincs hozzá terv – készíts egyet az „Új terv készítése” gombbal.
+{n} matrica betöltve.
+Csak a munkát mented, vagy becsomagolod az összes képével és vonalkódjával egy fájlba, amit másnak is átadhatsz?\n\nA csak munkafájl ott működik, ahol ezek a fájlok már megvannak. A csomag bárhol működik.
+Ez a PDF meg van nyitva egy másik programban. Zárd be, és próbáld újra.
+Kész a PDF: {pages} oldal, {labels} címke.
+PDF megnyitása
+Megjelenítés a mappában
+Sorok
+Fix
+Kép/kód
+Fekete / fehér
+PM színe
+Címkesablonok
+Kezdj új tervet, vagy kattints egyre a módosításához.
+Kézzel készült – itt nem nyitható meg
+Új üres terv
+Válassz méretet, és kezdd a felosztást
+Vissza az összes tervhez
+Összes terv
+Mentés más néven
+Mentés másolatként
+A terv neve – kattints rá a módosításhoz
+Kattints egy dobozra a címkén
+Aztán válaszd ki, mi legyen benne.
+Doboz felosztása részekre
+Shift+kattintással több dobozt jelölhetsz ki összevonáshoz vagy törléshez
+Méretezéshez húzd a szaggatott vonalat
+Toll: kattints egy szaggatott vonalra, hogy nyomtatott vonal legyen
+Ebben a dobozban
+Toll bekapcsolva: kattints egy szaggatott vonalra a megrajzoláshoz, újra kattintva törlöd.
+Már van mentett terv „{name}” néven.\n\nLecseréled?
+A másolat neve:
+Matricák készítése vele
+Elmentve. Már használható a matricakészítőben.
+Többsoros

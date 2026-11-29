@@ -1,0 +1,18 @@
+{
+  "id": "A4_solid_landscape",
+  "display_name": "A4 solid sheet (landscape)",
+  "page_width": 297.0,
+  "page_height": 210.0,
+  "label_width": 297.0,
+  "label_height": 210.0,
+  "columns": 1,
+  "rows": 1,
+  "margin_top": 0.0,
+  "margin_bottom": 0.0,
+  "margin_left": 0.0,
+  "margin_right": 0.0,
+  "gap_x": 0.0,
+  "gap_y": 0.0,
+  "corner_radius": 0.0,
+  "cut_guide_width": 0.176
+}

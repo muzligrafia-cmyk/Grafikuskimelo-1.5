@@ -1,0 +1,9 @@
+reportlab
+openpyxl
+svglib
+pillow
+pypdfium2
+pdfplumber
+pdfrw
+pikepdf
+zxing-cpp

@@ -1,0 +1,108 @@
+{
+  "id": "8up_textandimage",
+  "display_name": "8UP_TextAndImage",
+  "design_width": 105.0,
+  "design_height": 74.25,
+  "clearance": 0.0,
+  "_comment": "Made in the template editor. The layout is kept under \"editor\"; the elements and rules are generated from it on every save.",
+  "rule_width": 0.176,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [],
+  "elements": [
+    {
+      "name": "multiline",
+      "type": "text_block",
+      "source": "column:multiline",
+      "font": "acumin_display",
+      "size": 70.53,
+      "align": "center",
+      "anchor_x": 36.75,
+      "leading": 28.61,
+      "valign": "center",
+      "box_y": 10.0,
+      "box_h": 54.25,
+      "max_width": 53.5,
+      "wrap": true,
+      "max_lines": 2,
+      "min_size": 6.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "label": "Multiline"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "source": "column:image",
+      "label": "Image",
+      "x": 75.5,
+      "y": 2.0,
+      "w": 27.5,
+      "h": 70.25,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "8UP_TextAndImage",
+    "id": "8up_textandimage",
+    "width": 105.0,
+    "height": 74.25,
+    "padding": 1.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "h",
+      "sizes": [
+        0.7,
+        0.3
+      ],
+      "children": [
+        {
+          "kind": "cell",
+          "type": "multiline",
+          "name": "",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": 10.0,
+          "size_cap": null
+        },
+        {
+          "kind": "cell",
+          "type": "image",
+          "name": "Image",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": 2.0,
+          "size_cap": null
+        }
+      ],
+      "borders": [
+        null
+      ]
+    }
+  }
+}

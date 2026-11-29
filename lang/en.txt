@@ -1,0 +1,425 @@
+Yellow
+Cyan
+Magenta
+Red
+Green
+Blue
+White
+One sticker type per page
+Fill every slot, no waste
+None
+Between labels that touch
+Around every label
+Center
+Left
+Right
+Bottom
+Top
+Custom
+All files
+Images
+Artwork
+Barcode sheet PDF
+Spreadsheets
+language
+Add sticker
+Browse...
+From sheet...
+Copies
+Block colour
+  or C,M,Y,K 
+Cancel
+OK
+leave blank for one full sheet ({n})
+that is not a number
+must be at least 1
+{count} labels = 1 page
+{count} labels = {pages} pages
+Open a barcode sheet
+Choose a barcode
+ This barcode 
+Select a page to see its barcode.
+Select area by hand...
+Use this barcode
+Reading the sheet...
+Not a barcode sheet
+Could not read that PDF
+{pages} pages, {articles} different article(s).
+  
+Article {article}\n{description}\nQuantity {quantity}   ·   {date}
+Reading the square code...
+Preview needs pypdfium2.
+Square code: could not be read.
+Square code: 
+Square code says:  article {article}  ·  qty {quantity}  ·  EAN {ean}  ·  destination {destination}
+Could not take that barcode
+Select the barcode by hand
+Page
+Zoom
+−
+Fit
++
+Ctrl+wheel zooms. Drag a box round one barcode; it tightens onto the artwork by itself.
+Nothing selected yet.
+Use this area
+Missing library
+Manual selection needs pypdfium2 and pillow.
+Could not open that page
+Could not draw that page
+Nothing in that box. Try again round the artwork.
+Selected {w:.1f} x {h:.1f} mm  (snapped to the artwork, with a 1 mm margin)
+Show compatible labels only
+Edit...
+Delete...
+Choose
+?
+1 cell  {w:g} x {h:g} mm
+{cells} cells  {w:g} x {h:g} mm
+Delete this paper layout?
+"{name}" will be removed from the list.\n\nSaved jobs that used it will warn when opened, and will need another paper chosen. This cannot be undone.
+Could not delete
+Name this layout
+ The paper 
+Page size
+ The stickers 
+Work out sticker size for me
+ Margins - the unused border around the stickers 
+Same on all four sides
+ Rarely needed 
+Most die-cut sheets have no gaps and square corners.\nLeave these at 0 unless yours is different.
+Delete this layout...
+Save layout
+Cannot work that out
+Columns and rows must both be at least 1.
+{n} stickers per page.
+{axis}: fits exactly ({total:g} mm).
+{axis}: {diff:.2f} mm of paper left over ({total:g} of {page:g} mm used).
+{axis}: overruns the page by {diff:.2f} mm - the last {unit} will be cut off.
+Give the layout a name before saving.
+\n
+Already exists
+A layout called "{name}" is already saved.\n\nReplace it?
+Could not save
+A Grafikuskímélő
+Could not load the fonts
+Some definition files could not be used
+ 1.  Paper and template 
+Paper layout
+Pick...
+New...
+Template
+Advanced settings
+Place label in cell
+Fit as many labels as possible per cell
+Cut lines
+Part-used pages
+ 2.  Stickers 
+Import spreadsheet...
+Blank spreadsheet...
+Add
+Edit
+Duplicate
+Remove
+▲
+▼
+ Preview 
+Add a sticker to preview the pages.
+◀
+▶
+ 3.  Output 
+Save job...
+Open job...
+No stickers yet.
+Create PDF
+No paper layouts found.
+1 cell of {w:g} x {h:g} mm
+{cells} cells of {w:g} x {h:g} mm
+label {w:g} x {h:g} mm
+{across} x {down} labels per cell
+1 label per page
+{total} labels per page
+this label is too big for this paper
+no label design fits this paper
+   ·   
+That label will not fit
+Colour
+No template chosen.
+{n} sticker(s)  ->  {pages} page(s), {labels} labels
+center
+{n} (sheet)
+Remove stickers?
+Remove the {n} selected stickers?
+Change paper?
+"{design}" does not fit "{paper}", so the design will change too - and the {n} sticker(s) listed below were entered for that design.\n\nThey stay in the list, but their fields may no longer match. Save the job first if you might want to come back to it.
+Yes, change paper
+Yes, and save the job first
+No, keep this paper
+Too big for {paper} ({w:g} x {h:g} mm cells)
+No paper layouts left. Make one with New...
+Deleted "{name}".
+Layout saved
+"{name}" is saved and will be in the list from now on.\n\nThere is no template for it yet, so there is nothing to print on it until one is added.
+No template
+Pick a template first - the columns depend on it.
+Save a blank spreadsheet for this design
+That file is open in Excel. Close it and try again.
+Could not write the spreadsheet
+Spreadsheet ready
+Saved with these columns:\n\n   {columns}\n\nFill it in, then use Import spreadsheet. Hover any heading in Excel for what goes in it.\n\nOpen it now?
+Could not read that file
+Nothing to import
+That file has no data rows.
+Replace current stickers?
+This will replace the {n} sticker(s) already listed.\n\nContinue?
+Something in the spreadsheet
+Some files were not found
+The spreadsheet worked, but these files are missing:\n\n
+text
+Sticker {n}: no {field} given
+Sticker {n}: cannot find {file}
+Sticker {n}: {file} was cut out by an older version and will print slightly too small. Delete it from the assets folder and pick it again with From sheet.
+Sticker {n}: same square code as sticker {other} (article {article}, destination {destination}). Meant to be? Different stickers usually carry different codes.
+Sticker {n}: this design's {field} box is only {w:g} mm wide - a scannable barcode needs {min:g} mm. Use a picture here, or another design.
+Add at least one sticker first.
+Nothing to save
+Save job
+Package with files
+Saved  {name}
+Package this job
+Could not package the job
+Packaged  {name}  with {n} file(s)
+Could not open that job
+paper layout "{name}"
+template "{name}"
+Part of this job is missing
+ and 
+This job was saved with {what}, which is no longer here.\n\nThe stickers have been loaded, but check the paper and template at the top before making a PDF - what is selected now is not what the job was saved with.
+Opened  {name}
+Page {n} of {total}
+Preview needs pypdfium2 and pillow.
+Nothing to make
+Pick a template before making the PDF.
+\n...and {n} more
+Some things are missing
+{listing}\n\nMake the PDF anyway, leaving those blank?
+That is a big job
+This will make {pages} pages and {labels} labels.\n\nThat is a lot of paper. Carry on?
+Something went wrong
+Made {pages} page(s), {labels} labels
+Done
+{pages} page(s), {labels} labels.\n\nSaved to:\n{path}\n\nShow the file?
+jobs
+Language
+The language will change the next time the app is started.
+Where each field goes
+(no preview)
+Label design
+click to change
+(none)
+Across
+column
+Down
+row
+Edit sticker
+Product type
+Window
+Size
+Ident
+Image
+Barcode
+Type style
+Instore name
+Frame
+Project name
+Product name
+Type
+Code
+Text
+Switch language?
+Switch to {language}?\n\nThe app will close and open again in that language.
+Empty
+Text (one line)
+Text (several lines)
+Picture
+Picture or barcode
+Centre
+Open...
+Undo
+Redo
+Delete
+Field name
+Font
+Bold
+Regular
+Background
+Advanced
+Line colour
+Click a cell first.
+Could not open
+Save anyway?
+Save it as it is?
+Fixed words
+Black or white (PM chooses)
+Colour the PM picks
+New design
+Name
+Width (mm)
+Height (mm)
+Start with
+columns x
+rows
+Create
+Check the numbers
+Width, height, columns and rows must be numbers.
+Give the design a name first.
+Name it
+Template editor
+Save
+Save as...
+Split
+2 across
+3 across
+2 down
+3 down
+Pen: click a border to draw it
+Design
+Click a cell to select it; Shift-click for more. Drag a dotted line to resize. Split, delete and duplicate act on the selection.
+Label
+Selected cell
+Holds
+Align
+Break after first word
+Lines (at most)
+wide
+tall
+mm, or a share of the parent with %
+Padding (mm)
+Text no bigger than (pt)
+Default padding for the whole label
+As it will print
+Untitled
+Label designs
+Not editable here
+Saved {name}. The label maker will list it next time it starts.
+Save this design first?
+Unsaved changes
+{w:g} x {h:g} mm
+That size is the whole label's, set in New.
+{n} cell(s) still need a field name.
+Preview failed:
+Merge
+Click a cell to select it; Shift-click for more. Drag a dotted line to resize. Split, delete, duplicate and merge act on the selection.
+Select two or more cells next to each other first.
+Those cells are in different cuts, so they cannot be joined. Delete one and resize the other instead.
+Only cells right next to each other can be joined.
+Split in 2 across
+Split in 3 across
+Split in 2 down
+Split in 3 down
+Delete the selected cells
+Duplicate the selected cells
+Merge the selected cells into one
+Pen
+Pen: with this on, click a dotted line to draw it. Click it again to rub it out.
+Width
+Keep the width and height in proportion
+Height
+mm, or % of the parent
+Preview
+Create a new template to start working,\nor open one.
+Those cells do not make a rectangle together, so they cannot be joined.
+That shape cannot be joined. Try joining fewer cells at a time.
+Home
+Make stickers
+Templates
+What would you like to do?
+Pick one. The tabs at the top switch between them at any time.
+Make sticker sheets
+Choose the paper and a design, add your stickers, get a print-ready PDF.
+Design a template
+Draw the layout of a label: text, pictures, barcodes.
+Open a saved job
+Paper
+PDF
+Stickers
+Open a saved job or package
+Open job
+Save the paper, design and stickers to open again later
+Choose the paper
+Choose a design
+Add stickers
+{n} sticker(s)
+Not yet
+Ready to make
+Which paper is in the printer?
+Click the sheet that matches yours.
+{cells} per sheet  ·  {w:g} x {h:g} mm
+Change or delete this paper layout
+Measure a sheet the app does not know yet
+New paper layout
+Which label design?
+Show designs that do not fit too
+Only the designs that fit {paper} are shown.
+{w:g} x {h:g} mm  ·  {n} per sheet
+Too big for this paper ({w:g} x {h:g} mm)
+Change this design in the editor
+Design a new one
+Opens the editor at this paper's sticker size
+Add a sticker
+Import a spreadsheet (replaces the list)
+Import
+Get a blank spreadsheet with this design's columns
+Change the selected sticker  (double-click)
+Duplicate the selected stickers
+Remove the selected stickers  (Del)
+Move up - the list order is the page order
+Move down
+Each line is one full sheet of that sticker, unless you set Copies.  Double-click a line to change it.
+How do you want to add the stickers?
+Import a spreadsheet
+Every row becomes a sticker.
+Type them in
+One at a time, with a picture of where each part goes.
+No spreadsheet yet? Get a blank one for this design
+Previous page
+Next page
+Cut lines, placement and how part-used pages are filled
+Print options
+changed
+No paper layout has stickers big enough for this design yet. Add one with New paper layout.
+{pages} page(s)  ·  {labels} labels
+"{name}" is saved. There is no design for it yet - make one with "Design a new one".
+{n} sticker(s) imported.
+Save the job on its own, or package it with all its images and barcodes into one file you can hand to someone else?\n\nA job on its own only works where those files already are. A package works anywhere.
+That PDF is open in another program. Close it and try again.
+PDF ready: {pages} page(s), {labels} labels.
+Open PDF
+Show in folder
+Lines
+Fixed
+Pic/code
+Black / white
+PM colour
+Label templates
+Start a new design, or click one to change it.
+Hand-made - can't be opened here
+New blank design
+Pick a size and start cutting
+Back to all designs
+All designs
+Save under another name
+Save a copy
+The design's name - click to change it
+Click a box on the label
+Then choose what it holds.
+Cut a box into parts
+Shift+click several boxes to merge or delete them
+Drag a dotted line to resize
+Pen: click a dotted line to print it
+This box holds
+Pen on: click a dotted line to draw it, click it again to rub it out.
+A design called "{name}" is already saved.\n\nReplace it?
+Name for the copy:
+Make stickers with it
+Saved. It is ready to use in the sticker maker.
+Multiline

@@ -1,0 +1,52 @@
+# What is NOT part of the software, so it stays off GitHub.
+# Everything else in this folder is the software itself - see
+# "What goes on GitHub" in README.md.
+# (Git only understands a # at the start of a line, so notes sit above.)
+
+# -- made by the app while it runs -------------------------------------------
+# finished PDFs and the preview scratch files
+out/
+# saved jobs - the empty folder itself is kept
+jobs/*
+!jobs/.gitkeep
+# this computer's language, last paper and design, and remembered folders
+settings.json
+# this computer's log, and its rotated copies
+log.txt
+log.txt.*
+# marks that START.bat already installed the libraries on this computer
+.installed
+
+# -- made by building the .exe (BUILD.bat) ------------------------------------
+build/
+dist/
+
+# -- made by Python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# -- Craft Anything's own records, not part of the app -------------------------
+craft.json
+feed.json
+questions.json
+usage.json
+assets.json
+transcript.json
+extract-transcript.json
+agent-session.jsonl
+build-activity.log
+build-activity.old.log
+inbox/
+checks/
+capture/
+reference/
+attachments/
+pinned/
+investigation.cany/
+
+# -- operating system clutter ---------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,54 @@
+{
+  "id": "si_10up",
+  "display_name": "10-up SI Universal (105 x 56)",
+  "design_width": 105.0,
+  "design_height": 56.0,
+  "clearance": 0.0,
+  "_comment": "Universal: this size is a little smaller than the cells on every 10-up sheet we buy, so it fits all of them and a PM does not have to know which stock is loaded. A sheet layout made for one specific product will fit the label tighter; this one trades a hairline of unprinted label edge for not having to choose.  Single Image. One piece of artwork - a picture, an SVG, or a barcode cut straight out of a client's sheet PDF - centred, scaled to fill the label as far as it can without being cropped or stretched - so it touches either the sides or the top and bottom, whichever runs out first. No text, no barcode, no colour block. Meant for artwork a PM already has as a picture. To leave a white border, inset the image element: set x and y to the margin and reduce w and h by twice that.",
+  "rule_width": 0.353,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [],
+  "elements": [
+    {
+      "name": "artwork",
+      "type": "vector",
+      "source": "column:image",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 105.0,
+      "h": 56.0,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "10-up SI Universal (105 x 56)",
+    "id": "si_10up",
+    "width": 105.0,
+    "height": 56.0,
+    "padding": 0.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "cell",
+      "type": "artwork",
+      "name": "Image",
+      "text": "",
+      "font": "bold",
+      "halign": "center",
+      "valign": "center",
+      "style": "none",
+      "switch_default": "Black background",
+      "style_key": null,
+      "lines": 2,
+      "first_word_break": false,
+      "padding": null,
+      "size_cap": null
+    }
+  }
+}

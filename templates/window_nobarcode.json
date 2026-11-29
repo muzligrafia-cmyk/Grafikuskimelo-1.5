@@ -1,0 +1,301 @@
+{
+  "id": "window_nobarcode",
+  "display_name": "Window label (no barcode)",
+  "design_width": 105.0,
+  "design_height": 74.25,
+  "clearance": 0.0,
+  "_comment": "Window label with no barcode: the whole right-hand column is the image. Everything else is identical to the Window label.",
+  "rule_width": 0.353,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [
+    {
+      "name": "main_vertical",
+      "x1": 55.0,
+      "y1": 1.13,
+      "x2": 55.0,
+      "y2": 73.13
+    },
+    {
+      "name": "under_prodtype",
+      "x1": 1.0,
+      "y1": 18.96,
+      "x2": 55.0,
+      "y2": 18.96
+    },
+    {
+      "name": "beside_window",
+      "x1": 27.5,
+      "y1": 18.83,
+      "x2": 27.5,
+      "y2": 45.36
+    }
+  ],
+  "elements": [
+    {
+      "name": "window_block",
+      "type": "rect",
+      "source": "user_color",
+      "x": 1.0,
+      "y": 18.83,
+      "w": 26.5,
+      "h": 26.5,
+      "default_color": [
+        0,
+        0,
+        100,
+        0
+      ]
+    },
+    {
+      "name": "product_type",
+      "type": "text",
+      "source": "column:product_type",
+      "font": "acumin_display",
+      "size": 48.0,
+      "align": "center",
+      "anchor_x": 27.36,
+      "baseline_y": 15.74,
+      "max_width": 52.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "overflow": "shrink",
+      "min_size": 20.0,
+      "transform": "upper"
+    },
+    {
+      "name": "window_code",
+      "type": "text",
+      "source": "column:window",
+      "font": "acumin_display",
+      "size": 72.0,
+      "align": "center",
+      "anchor_x": 14.25,
+      "baseline_y": 40.32,
+      "max_width": 24.5,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "overflow": "shrink",
+      "min_size": 30.0,
+      "transform": "upper"
+    },
+    {
+      "name": "size_code",
+      "type": "text",
+      "source": "column:size",
+      "font": "acumin_display",
+      "size": 72.0,
+      "align": "center",
+      "anchor_x": 41.25,
+      "baseline_y": 40.32,
+      "max_width": 25.5,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "overflow": "shrink",
+      "min_size": 30.0,
+      "transform": "upper"
+    },
+    {
+      "name": "ident",
+      "type": "text_block",
+      "source": "column:ident",
+      "font": "acumin_text",
+      "size": 10.0,
+      "align": "left",
+      "anchor_x": 3.44,
+      "baseline_y": 66.25,
+      "leading": 4.233,
+      "max_width": 50.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "split": "first_space",
+      "overflow": "shrink",
+      "min_size": 5.0
+    },
+    {
+      "name": "product_image",
+      "type": "image",
+      "source": "column:image",
+      "x": 58.59,
+      "y": 4.26,
+      "w": 42.26,
+      "h": 65.74,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "Window label (no barcode)",
+    "id": "window_nobarcode",
+    "width": 105.0,
+    "height": 74.25,
+    "padding": 1.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "h",
+      "sizes": [
+        0.5238095238095238,
+        0.47619047619047616
+      ],
+      "children": [
+        {
+          "kind": "split",
+          "dir": "v",
+          "sizes": [
+            0.2553535353535354,
+            0.3555555555555555,
+            0.3890909090909091
+          ],
+          "children": [
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Product type",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 48.0
+            },
+            {
+              "kind": "split",
+              "dir": "h",
+              "sizes": [
+                0.5,
+                0.5
+              ],
+              "children": [
+                {
+                  "kind": "cell",
+                  "type": "text",
+                  "name": "Window",
+                  "text": "",
+                  "font": "bold",
+                  "halign": "center",
+                  "valign": "center",
+                  "style": "colour",
+                  "switch_default": "Black background",
+                  "style_key": null,
+                  "lines": 2,
+                  "first_word_break": false,
+                  "padding": null,
+                  "size_cap": 72.0
+                },
+                {
+                  "kind": "cell",
+                  "type": "text",
+                  "name": "Size",
+                  "text": "",
+                  "font": "bold",
+                  "halign": "center",
+                  "valign": "center",
+                  "style": "none",
+                  "switch_default": "Black background",
+                  "style_key": null,
+                  "lines": 2,
+                  "first_word_break": false,
+                  "padding": null,
+                  "size_cap": 72.0
+                }
+              ],
+              "borders": [
+                {
+                  "width": 1.0,
+                  "color": [
+                    0,
+                    0,
+                    0,
+                    100
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Ident",
+              "text": "",
+              "font": "regular",
+              "halign": "left",
+              "valign": "bottom",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": true,
+              "padding": 3.4,
+              "size_cap": 10.0
+            }
+          ],
+          "borders": [
+            {
+              "width": 1.0,
+              "color": [
+                0,
+                0,
+                0,
+                100
+              ]
+            },
+            null
+          ]
+        },
+        {
+          "kind": "cell",
+          "type": "image",
+          "name": "Image",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": 3.5,
+          "size_cap": null
+        }
+      ],
+      "borders": [
+        {
+          "width": 1.0,
+          "color": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

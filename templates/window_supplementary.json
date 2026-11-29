@@ -1,0 +1,337 @@
+{
+  "id": "window_supplementary",
+  "display_name": "Window supplementary elements (24-up)",
+  "design_width": 70.0,
+  "design_height": 37.125,
+  "clearance": 0.0,
+  "_comment": "Made in the template editor. The layout is kept under \"editor\"; the elements and rules are generated from it on every save.",
+  "rule_width": 0.353,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [
+    {
+      "name": "border_0",
+      "x1": 0.0,
+      "y1": 18.56,
+      "x2": 70.0,
+      "y2": 18.56,
+      "width": 0.353,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "name": "border_1",
+      "x1": 24.17,
+      "y1": 0.0,
+      "x2": 24.17,
+      "y2": 18.56,
+      "width": 0.353,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "name": "border_2",
+      "x1": 45.83,
+      "y1": 0.0,
+      "x2": 45.83,
+      "y2": 18.56,
+      "width": 0.353,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "name": "window_color_block",
+      "type": "rect",
+      "source": "user_color",
+      "default_color": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "w": 24.17,
+      "h": 18.56
+    },
+    {
+      "name": "window",
+      "type": "text_block",
+      "source": "column:window",
+      "font": "acumin_display",
+      "size": 36.0,
+      "align": "center",
+      "anchor_x": 12.085,
+      "leading": 14.6,
+      "valign": "center",
+      "box_y": 0.5,
+      "box_h": 17.56,
+      "max_width": 23.17,
+      "wrap": true,
+      "max_lines": 1,
+      "min_size": 6.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "label": "Window",
+      "transform": "upper"
+    },
+    {
+      "name": "size",
+      "type": "text_block",
+      "source": "column:size",
+      "font": "acumin_display",
+      "size": 36.0,
+      "align": "center",
+      "anchor_x": 35.0,
+      "leading": 14.6,
+      "valign": "center",
+      "box_y": 0.5,
+      "box_h": 17.56,
+      "max_width": 20.66,
+      "wrap": true,
+      "max_lines": 1,
+      "min_size": 6.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "label": "Size",
+      "transform": "upper"
+    },
+    {
+      "name": "type_block",
+      "type": "rect",
+      "source": "column:type_style",
+      "label": "Type style",
+      "choices": [
+        "Black background",
+        "White background"
+      ],
+      "fills": {
+        "Black background": [
+          0,
+          0,
+          0,
+          100
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "x": 45.83,
+      "y": 0.0,
+      "w": 24.17,
+      "h": 18.56
+    },
+    {
+      "name": "type",
+      "type": "text_block",
+      "source": "column:type",
+      "font": "acumin_display",
+      "size": 36.0,
+      "align": "center",
+      "anchor_x": 57.915,
+      "leading": 14.6,
+      "valign": "center",
+      "box_y": 0.5,
+      "box_h": 17.56,
+      "max_width": 23.17,
+      "wrap": true,
+      "max_lines": 1,
+      "min_size": 6.0,
+      "label": "Type",
+      "transform": "upper",
+      "color_by": "type_style",
+      "colors": {
+        "Black background": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          100
+        ]
+      }
+    },
+    {
+      "name": "product_name",
+      "type": "text_block",
+      "source": "column:product_name",
+      "font": "acumin_text",
+      "size": 20.0,
+      "align": "center",
+      "anchor_x": 35.0,
+      "leading": 8.11,
+      "valign": "center",
+      "box_y": 19.06,
+      "box_h": 17.565,
+      "max_width": 69.0,
+      "wrap": true,
+      "max_lines": 1,
+      "min_size": 6.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "label": "Product name"
+    }
+  ],
+  "editor": {
+    "name": "Window supplementary elements (24-up)",
+    "id": "window_supplementary",
+    "width": 70.0,
+    "height": 37.125,
+    "padding": 0.5,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "v",
+      "sizes": [
+        0.4999326599326599,
+        0.5000673400673401
+      ],
+      "children": [
+        {
+          "kind": "split",
+          "dir": "h",
+          "sizes": [
+            0.3452857142857143,
+            0.3094285714285714,
+            0.3452857142857143
+          ],
+          "children": [
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Window",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "colour",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 36.0
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Size",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 36.0
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Type",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "switch",
+              "switch_default": "Black background",
+              "style_key": "type_style",
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 36.0
+            }
+          ],
+          "borders": [
+            {
+              "width": 1.0,
+              "color": [
+                0,
+                0,
+                0,
+                100
+              ]
+            },
+            {
+              "width": 1.0,
+              "color": [
+                0,
+                0,
+                0,
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cell",
+          "type": "text",
+          "name": "Product name",
+          "text": "",
+          "font": "regular",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": null,
+          "size_cap": 20.0
+        }
+      ],
+      "borders": [
+        {
+          "width": 1.0,
+          "color": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

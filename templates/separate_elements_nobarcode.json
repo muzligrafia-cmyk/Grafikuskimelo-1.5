@@ -1,0 +1,329 @@
+{
+  "id": "separate_elements_nobarcode",
+  "display_name": "MB Separate Elements (no barcode)",
+  "design_width": 105.0,
+  "design_height": 74.25,
+  "clearance": 0.0,
+  "_comment": "MB Separate Elements with no barcode: the whole right-hand column is the image. Everything on the left is identical. Each text sits centred in its own row.",
+  "rule_width": 0.353,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [
+    {
+      "name": "main_vertical",
+      "x1": 55.0,
+      "y1": 1.13,
+      "x2": 55.0,
+      "y2": 73.13
+    },
+    {
+      "name": "under_project",
+      "x1": 1.27,
+      "y1": 17.6,
+      "x2": 55.0,
+      "y2": 17.6
+    },
+    {
+      "name": "under_type",
+      "x1": 1.27,
+      "y1": 37.96,
+      "x2": 55.0,
+      "y2": 37.96
+    }
+  ],
+  "elements": [
+    {
+      "name": "project_name",
+      "type": "text_block",
+      "source": "column:project_name",
+      "font": "acumin_display",
+      "size": 24.0,
+      "align": "center",
+      "anchor_x": 28.14,
+      "baseline_y": 12.17,
+      "max_width": 50.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "min_size": 10,
+      "transform": "upper",
+      "valign": "center",
+      "box_y": 0.0,
+      "box_h": 17.6,
+      "wrap": true,
+      "max_lines": 1,
+      "leading": 8.47,
+      "_comment": "Centred vertically in its row; the baseline_y is only a fallback."
+    },
+    {
+      "name": "type_block",
+      "type": "rect",
+      "source": "column:type_style",
+      "choices": [
+        "Black background",
+        "White background"
+      ],
+      "fills": {
+        "Black background": [
+          0,
+          0,
+          0,
+          100
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "x": 1.27,
+      "y": 17.6,
+      "w": 53.73,
+      "h": 20.36
+    },
+    {
+      "name": "product_type",
+      "type": "text_block",
+      "source": "column:product_type",
+      "font": "acumin_display",
+      "size": 48.0,
+      "align": "center",
+      "anchor_x": 28.14,
+      "baseline_y": 33.27,
+      "max_width": 50.0,
+      "min_size": 20,
+      "transform": "upper",
+      "color_by": "type_style",
+      "colors": {
+        "Black background": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          100
+        ]
+      },
+      "valign": "center",
+      "box_y": 17.6,
+      "box_h": 20.36,
+      "wrap": true,
+      "max_lines": 1,
+      "leading": 16.93,
+      "_comment": "Centred vertically in its row; the baseline_y is only a fallback."
+    },
+    {
+      "name": "product_name",
+      "type": "text_block",
+      "source": "column:product_name",
+      "font": "acumin_display",
+      "size": 48.0,
+      "align": "center",
+      "anchor_x": 28.14,
+      "baseline_y": 53.13,
+      "max_width": 50.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "min_size": 16,
+      "transform": "upper",
+      "valign": "center",
+      "box_y": 37.96,
+      "box_h": 25.93,
+      "wrap": true,
+      "max_lines": 1,
+      "leading": 16.93,
+      "_comment": "Centred vertically in its row; the baseline_y is only a fallback."
+    },
+    {
+      "name": "ident",
+      "type": "text_block",
+      "source": "column:ident",
+      "font": "acumin_text",
+      "size": 10.0,
+      "align": "left",
+      "anchor_x": 3.44,
+      "baseline_y": 66.25,
+      "leading": 4.233,
+      "max_width": 50.0,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "split": "first_space",
+      "overflow": "shrink",
+      "min_size": 5.0
+    },
+    {
+      "name": "product_image",
+      "type": "image",
+      "source": "column:image",
+      "x": 58.59,
+      "y": 4.26,
+      "w": 42.26,
+      "h": 65.74,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "MB Separate Elements (no barcode)",
+    "id": "separate_elements_nobarcode",
+    "width": 105.0,
+    "height": 74.25,
+    "padding": 1.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "h",
+      "sizes": [
+        0.5238095238095238,
+        0.47619047619047616
+      ],
+      "children": [
+        {
+          "kind": "split",
+          "dir": "v",
+          "sizes": [
+            0.23703703703703705,
+            0.2742087542087542,
+            0.3493602693602693,
+            0.1393939393939394
+          ],
+          "children": [
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Project name",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 24.0
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Product type",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "switch",
+              "switch_default": "Black background",
+              "style_key": "type_style",
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 48.0
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Product name",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 48.0
+            },
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Ident",
+              "text": "",
+              "font": "regular",
+              "halign": "left",
+              "valign": "bottom",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 2,
+              "first_word_break": true,
+              "padding": 3.4,
+              "size_cap": 10.0
+            }
+          ],
+          "borders": [
+            {
+              "width": 1.0,
+              "color": [
+                0,
+                0,
+                0,
+                100
+              ]
+            },
+            {
+              "width": 1.0,
+              "color": [
+                0,
+                0,
+                0,
+                100
+              ]
+            },
+            null
+          ]
+        },
+        {
+          "kind": "cell",
+          "type": "image",
+          "name": "Image",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": 3.5,
+          "size_cap": null
+        }
+      ],
+      "borders": [
+        {
+          "width": 1.0,
+          "color": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

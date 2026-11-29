@@ -1,0 +1,213 @@
+{
+  "id": "universal_24up_type_text_image",
+  "display_name": "24-up Universal type + text + image (64.5 x 33.8)",
+  "design_width": 64.5,
+  "design_height": 33.8,
+  "clearance": 0.0,
+  "_comment": "24-up Universal size. Left 70% in two rows: the top third is a block that switches between black-with-white-text and white-with-black-text, bold, for a word like INSTORE; the bottom two thirds is regular text centred both ways, wrapping to up to three lines and shrinking as a block if needed. Right 30% is any artwork, with a 0.5 pt divider between. NOTE: the artwork box is 15.35 mm wide - too narrow for a client barcode, which must print at 34.572 mm to scan. Use pictures here; the app warns if a barcode is dropped in.",
+  "rule_width": 0.176,
+  "rule_color": [
+    0,
+    0,
+    0,
+    100
+  ],
+  "rules": [
+    {
+      "name": "divider",
+      "x1": 45.15,
+      "y1": 2.0,
+      "x2": 45.15,
+      "y2": 31.8
+    }
+  ],
+  "elements": [
+    {
+      "name": "type_block",
+      "type": "rect",
+      "source": "column:type_style",
+      "choices": [
+        "Black background",
+        "White background"
+      ],
+      "fills": {
+        "Black background": [
+          0,
+          0,
+          0,
+          100
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "x": 2.0,
+      "y": 2.0,
+      "w": 41.15,
+      "h": 9.93
+    },
+    {
+      "name": "type",
+      "type": "text_block",
+      "source": "column:type",
+      "font": "acumin_display",
+      "size": 24.0,
+      "align": "center",
+      "anchor_x": 22.57,
+      "baseline_y": 9.8,
+      "leading": 6.35,
+      "valign": "center",
+      "box_y": 2.0,
+      "box_h": 9.93,
+      "max_width": 38.15,
+      "wrap": true,
+      "max_lines": 1,
+      "min_size": 8.0,
+      "transform": "upper",
+      "color_by": "type_style",
+      "colors": {
+        "Black background": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "White background": [
+          0,
+          0,
+          0,
+          100
+        ]
+      }
+    },
+    {
+      "name": "text",
+      "type": "text_block",
+      "source": "column:text",
+      "font": "acumin_text",
+      "size": 16.0,
+      "align": "center",
+      "anchor_x": 22.57,
+      "baseline_y": 18.0,
+      "leading": 5.64,
+      "valign": "center",
+      "box_y": 11.93,
+      "box_h": 19.87,
+      "max_width": 40.15,
+      "color": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "wrap": true,
+      "max_lines": 3,
+      "min_size": 7.0
+    },
+    {
+      "name": "artwork",
+      "type": "vector",
+      "source": "column:image",
+      "x": 47.15,
+      "y": 2.0,
+      "w": 15.35,
+      "h": 29.8,
+      "fit": "contain",
+      "align": "center"
+    }
+  ],
+  "editor": {
+    "name": "24-up Universal type + text + image (64.5 x 33.8)",
+    "id": "universal_24up_type_text_image",
+    "width": 64.5,
+    "height": 33.8,
+    "padding": 2.0,
+    "size_cap": null,
+    "clearance": 0.0,
+    "root": {
+      "kind": "split",
+      "dir": "h",
+      "sizes": [
+        0.7,
+        0.30000000000000004
+      ],
+      "children": [
+        {
+          "kind": "split",
+          "dir": "v",
+          "sizes": [
+            0.35295857988165685,
+            0.6470414201183432
+          ],
+          "children": [
+            {
+              "kind": "cell",
+              "type": "text",
+              "name": "Type",
+              "text": "",
+              "font": "bold",
+              "halign": "center",
+              "valign": "center",
+              "style": "switch",
+              "switch_default": "Black background",
+              "style_key": "type_style",
+              "lines": 2,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": 24.0
+            },
+            {
+              "kind": "cell",
+              "type": "multiline",
+              "name": "Text",
+              "text": "",
+              "font": "regular",
+              "halign": "center",
+              "valign": "center",
+              "style": "none",
+              "switch_default": "Black background",
+              "style_key": null,
+              "lines": 3,
+              "first_word_break": false,
+              "padding": null,
+              "size_cap": null
+            }
+          ],
+          "borders": [
+            null
+          ]
+        },
+        {
+          "kind": "cell",
+          "type": "artwork",
+          "name": "Image",
+          "text": "",
+          "font": "bold",
+          "halign": "center",
+          "valign": "center",
+          "style": "none",
+          "switch_default": "Black background",
+          "style_key": null,
+          "lines": 2,
+          "first_word_break": false,
+          "padding": null,
+          "size_cap": null
+        }
+      ],
+      "borders": [
+        {
+          "width": 0.5,
+          "color": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}
