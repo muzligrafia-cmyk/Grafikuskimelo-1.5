@@ -278,6 +278,15 @@ def _outline_icon(name, size, colour):
 
 def _draw(name, p, colour):
     soft = _soft(colour)
+    if name == "gear":
+        import math
+        p.circle(12, 12, 3.4)
+        p.circle(12, 12, 7.0)
+        for i in range(8):
+            a = i * math.pi / 4
+            p.line((12 + 7.0 * math.cos(a), 12 + 7.0 * math.sin(a)),
+                   (12 + 10.2 * math.cos(a), 12 + 10.2 * math.sin(a)), w=3.2)
+        return
     if name == "home":
         p.line((3, 11), (12, 3.5), (21, 11))
         p.line((5.5, 9.5), (5.5, 20.5), (18.5, 20.5), (18.5, 9.5))

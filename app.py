@@ -329,6 +329,63 @@ class CentredDialog(tk.Toplevel):
 # the row editor dialog
 # ---------------------------------------------------------------------------
 
+class SettingsDialog(CentredDialog):
+    """The few preferences there are: language, and how eagerly the live
+    sticker preview redraws."""
+
+    def __init__(self, app):
+        super().__init__(app)
+        self.app = app
+        self.title(T("Settings"))
+        self.resizable(False, False)
+        self.transient(app)
+        body = ttk.Frame(self, padding=20)
+        body.grid(row=0, column=0)
+
+        row = 0
+        langs = strings.available(LANG_DIR)
+        if len(langs) > 1:
+            ttk.Label(body, text=T("Language"), font=ui.font(10, "semibold")).grid(
+                row=row, column=0, sticky="w")
+            row += 1
+            app.lang_switch = ui.Segmented(
+                body, [(c, LANGUAGE_NAMES.get(c, c.upper()), None) for c in langs],
+                app._pick_language, small=True)
+            app.lang_switch.grid(row=row, column=0, sticky="w", pady=(6, 16))
+            app.lang_switch.select(strings.language())
+            row += 1
+
+        ttk.Label(body, text=T("Live sticker preview"), font=ui.font(10, "semibold")).grid(
+            row=row, column=0, sticky="w")
+        row += 1
+        self.delay_var = tk.StringVar(value=SETTINGS.get("preview_delay", "instant"))
+        for value, text in (("instant", T("Update as I type")),
+                            ("relaxed", T("Update a moment after I stop typing"))):
+            ttk.Radiobutton(body, text=text, value=value, variable=self.delay_var,
+                            command=self._delay_chosen).grid(
+                row=row, column=0, sticky="w", pady=(6, 0))
+            row += 1
+        ttk.Label(body, text=T("If the preview feels slow while you type, pick the second one."),
+                  foreground="#777", wraplength=320, justify="left").grid(
+            row=row, column=0, sticky="w", pady=(6, 0))
+        row += 1
+
+        ttk.Button(body, text=T("Close"), command=self.destroy).grid(
+            row=row, column=0, sticky="e", pady=(18, 0))
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.protocol("WM_DELETE_WINDOW", self.destroy)
+        self._centre_on(app)
+        self.grab_set()
+
+    def _delay_chosen(self):
+        SETTINGS["preview_delay"] = self.delay_var.get()
+        save_settings(SETTINGS)
+
+    def destroy(self):
+        self.app.lang_switch = None
+        super().destroy()
+
+
 class _TextVar:
     """Lets a multi-line Text box answer .get() like an ordinary Entry's variable."""
 
@@ -346,7 +403,7 @@ class _TextVar:
 class RowDialog(CentredDialog):
     """Add or edit one sticker."""
 
-    SKETCH = 300
+    SKETCH = 340
 
     def _is_multiline(self, key):
         """True when the template lets this field run over several lines."""
@@ -366,6 +423,8 @@ class RowDialog(CentredDialog):
         self.fields = fields
         self.numbers = {key: n for n, (key, _, _) in enumerate(fields, start=1)}
         self.sketch_photo = None
+        self._active = None
+        self._preview_job = None
         row = row or {}
 
         self.vars = {}
@@ -497,6 +556,14 @@ class RowDialog(CentredDialog):
         self._finish(body, r)
 
     def _finish(self, body, r):
+        # redraw the preview whenever anything is typed, picked or pasted
+        for var in self.vars.values():
+            if isinstance(var, _TextVar):
+                for seq in ("<KeyRelease>", "<<Paste>>", "<<Cut>>", "<<Undo>>"):
+                    var.widget.bind(seq, self._queue_preview, add="+")
+            else:
+                var.trace_add("write", self._queue_preview)
+        self._draw_sketch(None)
         ttk.Separator(body, orient="horizontal").grid(
             row=r, column=0, columnspan=3, sticky="we", pady=12)
         r += 1
@@ -512,18 +579,95 @@ class RowDialog(CentredDialog):
         self.grab_set()
 
     def _draw_sketch(self, highlight):
+        """Show the label. The active field is outlined; everything else is
+        the label as it will print, redrawn as the fields change."""
+        self._active = highlight
+        self._render_now()
+
+    def _queue_preview(self, *_):
+        """Redraw soon. 'As I type' redraws on the very next idle moment
+        (typing bursts merge into one redraw); 'a moment after' waits for a
+        pause - the Settings gear has the choice."""
         if self.template is None:
             return
+        if self._preview_job is not None:
+            try:
+                self.after_cancel(self._preview_job)
+            except tk.TclError:
+                pass
+        delay = 1 if SETTINGS.get("preview_delay", "instant") == "instant" else 250
+        self._preview_job = self.after(delay, self._render_now)
+
+    def _current_row(self):
+        row = {k: v.get().strip() for k, v in self.vars.items()}
+        if self.wants_colour:
+            row["window_block_color"] = self.colour
+        return row
+
+    def _render_now(self):
+        self._preview_job = None
+        if self.template is None:
+            return
+        from PIL import Image, ImageTk
         try:
-            from PIL import Image, ImageTk
-            image = th.template_thumbnail(self.template, self.SKETCH,
-                                          highlight=highlight)
+            image = self._live_image()
+        except Exception:
+            log.exception("live preview failed, showing the sketch")
+            image = None
+        try:
+            if image is None:
+                image = th.template_thumbnail(self.template, self.SKETCH,
+                                              highlight=self._active)
             flat = Image.new("RGB", image.size, "white")
             flat.paste(image, mask=image.split()[3])
             self.sketch_photo = ImageTk.PhotoImage(flat, master=self)
             self.sketch.configure(image=self.sketch_photo)
         except Exception:
             self.sketch.configure(text=T("(no preview)"), image="")
+
+    def _live_image(self):
+        """One label, drawn by the real renderer, as a picture. None if the
+        preview library is not there (the sketch is shown instead)."""
+        try:
+            import pypdfium2 as pdfium
+        except ImportError:
+            return None
+        tpl = self.template
+        dw = float(tpl.get("design_width", 100) or 100)
+        dh = float(tpl.get("design_height", 70) or 70)
+        # a "sheet" that is exactly one label
+        sheet = {"id": "_live", "page_width": dw, "page_height": dh,
+                 "label_width": dw, "label_height": dh, "columns": 1, "rows": 1,
+                 "margin_top": 0.0, "margin_bottom": 0.0, "margin_left": 0.0,
+                 "margin_right": 0.0, "gap_x": 0.0, "gap_y": 0.0,
+                 "corner_radius": 0.0, "cut_guide_width": 0.176}
+        renderer = lg.SheetRenderer(sheet, tpl, ASSET_DIR)
+        row = self._current_row()
+        os.makedirs(OUT_DIR, exist_ok=True)
+        tmp = os.path.join(OUT_DIR, "_live_preview.pdf")
+        renderer.render([row], tmp)
+
+        scale_px, _, _ = th._fit(dw, dh, self.SKETCH)
+        doc = pdfium.PdfDocument(tmp)
+        try:
+            real = doc[0].render(scale=2 * scale_px / (72 / 25.4)).to_pil()
+        finally:
+            doc.close()
+
+        # parts with nothing in them yet stay as the grey placeholder boxes
+        placeholders = []
+        for el in tpl.get("elements", []):
+            src = el.get("source", "")
+            if not src.startswith("column:") or el.get("choices"):
+                continue
+            value = row.get(src.split(":", 1)[1], "")
+            kind = el.get("type")
+            if kind in ("image", "vector"):
+                if renderer._resolve(value) is None:
+                    placeholders.append(el)
+            elif kind in ("text", "text_block") and not str(value).strip():
+                placeholders.append(el)
+        return th.live_preview(tpl, real, placeholders, self._active, self.SKETCH)
 
     def _copies_changed(self, *_):
         raw = self.copies_var.get().strip()
@@ -585,6 +729,7 @@ class RowDialog(CentredDialog):
                 self.colour = list(preset)
                 self.cmyk_var.set(fmt_cmyk(preset))
                 self.swatch.configure(background=cmyk_to_hex(preset))
+                self._queue_preview()
                 return
 
     def _cmyk_typed(self, _event=None):
@@ -597,6 +742,7 @@ class RowDialog(CentredDialog):
         self.colour = parts
         self.colour_var.set(colour_name(parts))
         self.swatch.configure(background=cmyk_to_hex(parts))
+        self._queue_preview()
 
     def _ok(self):
         row = {k: v.get().strip() for k, v in self.vars.items()}
@@ -1913,18 +2059,17 @@ class App(tk.Tk):
                                          ("templates", T("Templates"), "design")], self.show)
         self.nav.grid(row=0, column=1)
 
-        # Language switch, top right, out of everyone's way.
-        langs = strings.available(LANG_DIR)
+        # Settings gear, top right, out of everyone's way. The language
+        # choice lives inside it, next to the other preferences.
         self.lang_var = tk.StringVar(value=strings.language())
-        self.lang_switch = None
-        if len(langs) > 1:
-            self.lang_switch = ui.Segmented(
-                header, [(c, LANGUAGE_NAMES.get(c, c.upper()), None) for c in langs],
-                self._pick_language, small=True)
-            self.lang_switch.grid(row=0, column=2, sticky="e")
-            self.lang_switch.select(strings.language())
-        else:
-            tk.Frame(header, background=ui.SURFACE, width=10).grid(row=0, column=2)
+        self.lang_switch = None          # set while the Settings window is open
+        gear = tk.Label(header, image=ui.icon("gear", 22, ui.MUTED), background=ui.SURFACE,
+                        cursor="hand2", padx=8, pady=6)
+        gear.grid(row=0, column=2, sticky="e")
+        gear.bind("<Button-1>", lambda e: self.open_settings())
+        gear.bind("<Enter>", lambda e: gear.configure(image=ui.icon("gear", 22, ui.ACCENT)))
+        gear.bind("<Leave>", lambda e: gear.configure(image=ui.icon("gear", 22, ui.MUTED)))
+        ui.Tooltip(gear, T("Settings"))
         # keep the navigation centred: the brand and the switch balance it
         header.columnconfigure(0, minsize=260)
         header.columnconfigure(2, minsize=260)
@@ -2930,6 +3075,11 @@ class App(tk.Tk):
         if not self.fitting:
             self.toast(T('"{name}" is saved. There is no design for it yet - make one with "Design a new one".').format(
                 name=sheet["display_name"]), "info")
+
+    # -- settings ---------------------------------------------------------------------
+    def open_settings(self):
+        dialog = SettingsDialog(self)
+        self.wait_window(dialog)
 
     # -- language ---------------------------------------------------------------------
     def _pick_language(self, code):

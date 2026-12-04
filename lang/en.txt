@@ -425,3 +425,9 @@ Saved. It is ready to use in the sticker maker.
 Multiline
 Linked - one value for all four sides
 Unlinked - each side on its own
+Settings
+Live sticker preview
+Update as I type
+Update a moment after I stop typing
+If the preview feels slow while you type, pick the second one.
+Close

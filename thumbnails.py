@@ -223,6 +223,62 @@ def _badge_font(size):
     return ImageFont.load_default()
 
 
+def _column_of(el):
+    src = el.get("source", "")
+    if src == "user_color":
+        return "__colour__"          # the user-coloured block, as the form knows it
+    return src.split(":", 1)[1] if src.startswith("column:") else None
+
+
+def _tint(image, template, highlight, pt, fill=HIGHLIGHT_FILL):
+    """Outline and tint the element(s) of one column, over everything."""
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay)
+    for el in template.get("elements", []):
+        if _column_of(el) != highlight:
+            continue
+        b = element_bounds(el)
+        if not b:
+            continue
+        pad = 2
+        x0, y0 = pt(b[0], b[1]); x1, y1 = pt(b[2], b[3])
+        odraw.rectangle([x0 - pad, y0 - pad, x1 + pad, y1 + pad],
+                        fill=fill, outline=HIGHLIGHT, width=3)
+    return Image.alpha_composite(image, overlay)
+
+
+def live_preview(template, real, placeholders, highlight=None, box=140):
+    """The label as it will print, with the active field outlined.
+
+    real          a PIL image of the label exactly as the renderer drew it
+    placeholders  template elements with nothing in them yet (no picture, no
+                  text); they are sketched in grey over the real thing, so
+                  an empty barcode box is still a visible box
+    highlight     a column key to outline, as in template_thumbnail
+    """
+    image = Image.new("RGBA", (box, box), BACKGROUND)
+    dw = float(template.get("design_width", 100) or 100)
+    dh = float(template.get("design_height", 70) or 70)
+    scale, ox, oy = _fit(dw, dh, box)
+    w, h = max(int(round(dw * scale)), 1), max(int(round(dh * scale)), 1)
+    image.paste(real.convert("RGBA").resize((w, h), Image.LANCZOS),
+                (int(round(ox)), int(round(oy))))
+    draw = ImageDraw.Draw(image)
+
+    def pt(x_mm, y_mm):
+        return (ox + float(x_mm) * scale, oy + float(y_mm) * scale)
+
+    for el in placeholders:
+        try:
+            _draw_element(draw, el, pt, scale)
+        except (KeyError, TypeError, ValueError):
+            continue
+    draw.rectangle([pt(0, 0), pt(dw, dh)], outline=LABEL_EDGE)
+    if highlight:
+        image = _tint(image, template, highlight, pt, fill=(140, 198, 63, 18))   # barely a tint: the text must stay readable
+    return image
+
+
 def template_thumbnail(template, box=140, highlight=None, numbers=None):
     """The label with its parts sketched in.
 
@@ -267,19 +323,7 @@ def template_thumbnail(template, box=140, highlight=None, numbers=None):
 
     # tint and outline the element being edited
     if highlight:
-        overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-        odraw = ImageDraw.Draw(overlay)
-        for el in template.get("elements", []):
-            if column_of(el) != highlight:
-                continue
-            b = element_bounds(el)
-            if not b:
-                continue
-            pad = 2
-            x0, y0 = pt(b[0], b[1]); x1, y1 = pt(b[2], b[3])
-            odraw.rectangle([x0 - pad, y0 - pad, x1 + pad, y1 + pad],
-                            fill=HIGHLIGHT_FILL, outline=HIGHLIGHT, width=3)
-        image = Image.alpha_composite(image, overlay)
+        image = _tint(image, template, highlight, pt)
         draw = ImageDraw.Draw(image)
 
     # number badges, one per field
