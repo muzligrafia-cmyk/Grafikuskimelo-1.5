@@ -70,9 +70,6 @@ always right.
 and the text turns white on black; *Colour the PM picks* is the yellow
 window block.
 
-**Break after first word** is the ident behaviour: everything before the
-first space on line 1, the rest on line 2.
-
 **Lines (at most)** is for several-line text: how many lines before the
 block shrinks.
 

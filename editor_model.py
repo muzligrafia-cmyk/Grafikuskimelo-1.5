@@ -56,7 +56,6 @@ def new_cell():
         "switch_default": STYLES[0],
         "style_key": None,         # column name for the switch; None = made from the field name
         "lines": 2,                # multiline only
-        "first_word_break": False,
         "padding": None,           # None = template default; a number; or [top, right, bottom, left]
         "size_cap": None,
     }
@@ -391,7 +390,7 @@ def compile(design):
                   "min_size": 6.0, "color": K}
             if key:
                 el["label"] = label
-            if kind == "text" and cell.get("first_word_break"):
+            if kind == "text" and cell.get("first_word_break"):   # old templates only; the editor no longer offers it
                 el["wrap"] = False; el["split"] = "first_space"; el["overflow"] = "shrink"
                 el["max_lines"] = 2
             if kind != "multiline":

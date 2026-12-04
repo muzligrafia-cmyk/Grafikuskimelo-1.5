@@ -588,12 +588,6 @@ class EditorPane(tk.Frame):
         self.style_chips = Chips(h, STYLE_CHIPS, self._style_chosen)
         self.style_chips.pack(anchor="w")
 
-        h = field("break", "")
-        self.break_var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(h, text=T("Break after first word"), variable=self.break_var,
-                        style="Card.TCheckbutton",
-                        command=lambda: self._changed("break")).pack(side="left")
-
         h = field("lines", T("Lines (at most)"))
         self.lines_var = tk.StringVar(value="2")
         ls = ttk.Spinbox(h, from_=1, to=6, width=4, textvariable=self.lines_var,
@@ -686,7 +680,7 @@ class EditorPane(tk.Frame):
     # hidden so the panel only ever asks about the thing selected.
     ROWS_FOR = {
         "empty": set(),
-        "text": {"name", "font", "align", "style", "break", "size"},
+        "text": {"name", "font", "align", "style", "size"},
         "multiline": {"name", "font", "align", "style", "lines", "size"},
         "static": {"static", "font", "align", "style", "size"},
         "image": {"name", "size"},
@@ -1241,7 +1235,6 @@ class EditorPane(tk.Frame):
         self._paint_align(cell["halign"], cell["valign"])
         self.style_var.set(label_for(STYLE_LABELS, cell["style"]))
         self.style_chips.select(cell["style"])
-        self.break_var.set(bool(cell.get("first_word_break")))
         self._sync(self.lines_var, str(cell.get("lines", 2)))
         own = cell.get("padding")
         if own is None:
@@ -1276,8 +1269,6 @@ class EditorPane(tk.Frame):
             new["font"] = self.font_var.get()
         elif what == "style":
             new["style"] = key_for(STYLE_LABELS, self.style_var.get())
-        elif what == "break":
-            new["first_word_break"] = self.break_var.get()
         elif what == "lines":
             try:
                 new["lines"] = max(1, int(self.lines_var.get()))
