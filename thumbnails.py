@@ -143,32 +143,16 @@ def _draw_element(draw, el, pt, scale):
             x += w + 1
             i += 1
     elif kind in ("text", "text_block"):
-        bar = TEXT_BAR
+        # Text is only a promise of where words will go, so it is a dashed
+        # outline of that area - same as the live preview. On a block that
+        # turns black the outline goes light, like the text itself.
+        colour = (120, 120, 120, 255)
         if el.get("colors") and el.get("color_by"):
-            # text on a switchable block: same default look as the block
             first = list(el["colors"].keys())[0]
-            bar = cmyk_to_rgb(el["colors"][first])
-        size_mm = float(el.get("size", 10)) * 0.3528
-        baseline = float(el.get("baseline_y",
-                                float(el.get("top_y", 0)) + size_mm * 0.668))
-        anchor = float(el.get("anchor_x", 0))
-        width_mm = float(el.get("max_width", size_mm * 4))
-        lines = 2 if kind == "text_block" else 1
-        leading = float(el.get("leading", size_mm * 1.2))
-        align = el.get("align", "left")
-        # a bar roughly the cap height, sitting on the baseline
-        cap = size_mm * 0.7
-        for n in range(lines):
-            y1_mm = baseline + n * leading
-            y0_mm = y1_mm - cap
-            span = width_mm * (0.9 if n == 0 else 0.7)
-            if align == "center":
-                x0_mm, x1_mm = anchor - span / 2, anchor + span / 2
-            elif align == "right":
-                x0_mm, x1_mm = anchor - span, anchor
-            else:
-                x0_mm, x1_mm = anchor, anchor + span
-            draw.rectangle([pt(x0_mm, y0_mm), pt(x1_mm, y1_mm)], fill=bar)
+            if sum(cmyk_to_rgb(el["colors"][first])) > 600:      # white text
+                colour = (205, 205, 205, 255)
+        scale_dash = 3 if scale < 2 else 4
+        _dashed_box(draw, element_bounds(el), pt, dash=scale_dash, gap=2, colour=colour)
 
 
 HIGHLIGHT = (140, 198, 63)
