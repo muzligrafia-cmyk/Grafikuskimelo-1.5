@@ -247,6 +247,22 @@ def _tint(image, template, highlight, pt, fill=HIGHLIGHT_FILL):
     return Image.alpha_composite(image, overlay)
 
 
+def _dashed_box(draw, bounds, pt, dash=4, gap=3, colour=(120, 120, 120, 255)):
+    """A one-pixel dashed rectangle round an area given in mm."""
+    if not bounds:
+        return
+    x0, y0 = pt(bounds[0], bounds[1])
+    x1, y1 = pt(bounds[2], bounds[3])
+    for a, b, fixed, horizontal in ((x0, x1, y0, True), (x0, x1, y1, True),
+                                    (y0, y1, x0, False), (y0, y1, x1, False)):
+        pos = a
+        while pos < b:
+            end = min(pos + dash, b)
+            draw.line([(pos, fixed), (end, fixed)] if horizontal else [(fixed, pos), (fixed, end)],
+                      fill=colour, width=1)
+            pos += dash + gap
+
+
 def live_preview(template, real, placeholders, highlight=None, box=140):
     """The label as it will print, with the active field outlined.
 
@@ -270,7 +286,12 @@ def live_preview(template, real, placeholders, highlight=None, box=140):
 
     for el in placeholders:
         try:
-            _draw_element(draw, el, pt, scale)
+            if el.get("type") in ("text", "text_block"):
+                # An empty text prints nothing, so it must not look like
+                # something: a thin dashed outline of where it will go.
+                _dashed_box(draw, element_bounds(el), pt)
+            else:
+                _draw_element(draw, el, pt, scale)      # empty picture/barcode: the grey box
         except (KeyError, TypeError, ValueError):
             continue
     draw.rectangle([pt(0, 0), pt(dw, dh)], outline=LABEL_EDGE)
