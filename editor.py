@@ -258,10 +258,12 @@ class EditorPane(tk.Frame):
         # Every box saves itself a moment after you stop typing - no Enter
         # needed. (Enter and clicking away still save at once.)
         for var, what, delay in ((self.name_var, "name", 350), (self.static_var, "static", 350),
-                                 (self.lines_var, "lines", 350), (self.pad_var, "padding", 600),
+                                 (self.lines_var, "lines", 350),
                                  (self.cap_var, "cap", 600), (self.gpad_var, "gpad", 600),
                                  (self.w_var, "w", 900), (self.h2_var, "h", 900)):
             var.trace_add("write", lambda *a, w=what, d=delay: self._live(w, d))
+        for side, var in self.pad_vars.items():
+            var.trace_add("write", lambda *a, s=side: self._live("pad_" + s, 600))
         self.design_name.trace_add("write", lambda *a: None if self._syncing else self._design_name_changed())
         self.show_start()
 
@@ -312,6 +314,8 @@ class EditorPane(tk.Frame):
             self._size_typed(what)
         elif what == "gpad":
             self._global_pad()
+        elif what.startswith("pad_"):
+            self._pad_edited(what[4:])
         else:
             self._changed(what)
 
@@ -627,13 +631,35 @@ class EditorPane(tk.Frame):
         r += 1
         self.adv = tk.Frame(p, background=ui.SURFACE)
         self.adv_row = r
-        self.pad_var = tk.StringVar()
         self.cap_var = tk.StringVar()
         self.gpad_var = tk.StringVar()
+        self.pad_vars = {s: tk.StringVar() for s in "trbl"}
+        self.pad_linked = tk.BooleanVar(value=True)
+        self._pad_source = "t"
+        self._pad_cell = None
+
+        # Padding: one box per side, laid out like the sides of the cell, with
+        # a chain in the middle. Linked, typing in any box fills all four.
+        ttk.Label(self.adv, text=T("Padding (mm)"), style="CardMuted.TLabel").grid(
+            row=0, column=0, sticky="nw", pady=(4, 2), padx=(0, 8))
+        cross = tk.Frame(self.adv, background=ui.SURFACE)
+        cross.grid(row=0, column=1, sticky="w", pady=2)
+        tips = {"t": T("Top"), "r": T("Right"), "b": T("Bottom"), "l": T("Left")}
+        spots = {"t": (0, 1), "l": (1, 0), "r": (1, 2), "b": (2, 1)}
+        for side, (gr, gc) in spots.items():
+            entry = ttk.Entry(cross, textvariable=self.pad_vars[side], width=6, justify="center")
+            entry.grid(row=gr, column=gc, padx=2, pady=2)
+            Tooltip(entry, tips[side])
+            for ev in ("<Return>", "<FocusOut>"):
+                entry.bind(ev, lambda e, s=side: self._pad_edited(s))
+        self.pad_link_button = ttk.Button(cross, style="CardGhost.TButton",
+                                          command=self._toggle_pad_link)
+        self.pad_link_button.grid(row=1, column=1, padx=2, pady=2)
+        self._paint_pad_link()
+
         for row, (text, var, handler) in enumerate((
-                (T("Padding (mm)"), self.pad_var, lambda e: self._changed("padding")),
                 (T("Text no bigger than (pt)"), self.cap_var, lambda e: self._changed("cap")),
-                (T("Default padding for the whole label"), self.gpad_var, lambda e: self._global_pad()))):
+                (T("Default padding for the whole label"), self.gpad_var, lambda e: self._global_pad())), start=1):
             ttk.Label(self.adv, text=text, style="CardMuted.TLabel").grid(
                 row=row, column=0, sticky="w", pady=2, padx=(0, 8))
             entry = ttk.Entry(self.adv, textvariable=var, width=8)
@@ -748,6 +774,28 @@ class EditorPane(tk.Frame):
     def _toggle_link(self):
         self.linked.set(not self.linked.get())
         self.link_button.configure(foreground=ui.ACCENT if self.linked.get() else ui.FAINT)
+
+    def _paint_pad_link(self):
+        on = self.pad_linked.get()
+        image = ui.icon("link_on" if on else "link_off", 20, ui.ACCENT if on else ui.MUTED)
+        self.pad_link_button.configure(image=image)
+        self.pad_link_button.image = image
+        try:
+            self._pad_tip.text = (T("Linked - one value for all four sides") if on
+                                  else T("Unlinked - each side on its own"))
+        except AttributeError:
+            self._pad_tip = Tooltip(self.pad_link_button, T("Linked - one value for all four sides")
+                                    if on else T("Unlinked - each side on its own"))
+
+    def _toggle_pad_link(self):
+        self.pad_linked.set(not self.pad_linked.get())
+        self._paint_pad_link()
+        if self.pad_linked.get():
+            self._pad_edited("t")                  # linking makes the top value the one for all
+
+    def _pad_edited(self, side):
+        self._pad_source = side
+        self._changed("padding")
 
     def _toggle_adv(self):
         self.adv_open = not self.adv_open
@@ -1195,7 +1243,19 @@ class EditorPane(tk.Frame):
         self.style_chips.select(cell["style"])
         self.break_var.set(bool(cell.get("first_word_break")))
         self._sync(self.lines_var, str(cell.get("lines", 2)))
-        self._sync(self.pad_var, "" if cell.get("padding") is None else f"{cell['padding']:g}")
+        own = cell.get("padding")
+        if own is None:
+            texts = [""] * 4
+        elif isinstance(own, (int, float)):
+            texts = [f"{own:g}"] * 4
+        else:
+            texts = ["" if v is None else f"{v:g}" for v in own]
+        for side, text in zip("trbl", texts):
+            self._sync(self.pad_vars[side], text)
+        if self._pad_cell != list(self.selected) or self._typing_in != self.selected:
+            self.pad_linked.set(len(set(texts)) == 1)   # a fresh selection decides; typing never flips it
+        self._pad_cell = list(self.selected)
+        self._paint_pad_link()
         self._sync(self.cap_var, "" if cell.get("size_cap") is None else f"{cell['size_cap']:g}")
         for p, n, (x, y, w, h) in em.layout(self.design):
             if p == self.selected[0]:
@@ -1224,9 +1284,27 @@ class EditorPane(tk.Frame):
             except ValueError:
                 pass
         elif what == "padding":
-            raw = self.pad_var.get().strip().replace(",", ".")
+            def read(var):
+                raw = var.get().strip().replace(",", ".")
+                return float(raw) if raw else None
             try:
-                new["padding"] = float(raw) if raw else None
+                if self.pad_linked.get():
+                    value = read(self.pad_vars[self._pad_source])
+                    new["padding"] = value
+                    self._syncing = True
+                    try:
+                        for var in self.pad_vars.values():
+                            var.set("" if value is None else f"{value:g}")
+                    finally:
+                        self._syncing = False
+                else:
+                    sides = [read(self.pad_vars[s]) for s in "trbl"]
+                    if all(v is None for v in sides):
+                        new["padding"] = None
+                    elif None not in sides and len(set(sides)) == 1:
+                        new["padding"] = sides[0]
+                    else:
+                        new["padding"] = sides
             except ValueError:
                 return
         elif what == "cap":

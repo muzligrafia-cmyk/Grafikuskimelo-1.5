@@ -329,10 +329,31 @@ class CentredDialog(tk.Toplevel):
 # the row editor dialog
 # ---------------------------------------------------------------------------
 
+class _TextVar:
+    """Lets a multi-line Text box answer .get() like an ordinary Entry's variable."""
+
+    def __init__(self, widget):
+        self.widget = widget
+
+    def get(self):
+        return self.widget.get("1.0", "end-1c")
+
+    def set(self, value):
+        self.widget.delete("1.0", "end")
+        self.widget.insert("1.0", value)
+
+
 class RowDialog(CentredDialog):
     """Add or edit one sticker."""
 
     SKETCH = 300
+
+    def _is_multiline(self, key):
+        """True when the template lets this field run over several lines."""
+        for el in (self.template or {}).get("elements", []):
+            if el.get("source") == "column:" + key and el.get("type") == "text_block":
+                return bool(el.get("wrap")) and int(el.get("max_lines", 1)) > 1
+        return False
 
     def __init__(self, parent, fields, row=None, title=None,
                  per_page=0, colour=True, template=None):
@@ -385,6 +406,24 @@ class RowDialog(CentredDialog):
                                      state="readonly")
                 combo.grid(row=r, column=1, sticky="w", pady=4)
                 combo.bind("<FocusIn>", lambda e, k=key: self._draw_sketch(k))
+                r += 1
+                continue
+
+            if kind == "text" and self._is_multiline(key):
+                # A box several lines tall: Enter starts a new line here
+                # instead of closing the window. Ctrl+Enter closes it.
+                box = tk.Text(body, width=46, height=3, wrap="word", undo=True,
+                              font=ttk.Style().lookup("TEntry", "font") or "TkDefaultFont",
+                              relief="solid", borderwidth=1, padx=3, pady=2)
+                box.insert("1.0", str(row.get(key, "")))
+                box.grid(row=r, column=1, sticky="we", pady=4)
+                box.bind("<Return>", lambda e: (e.widget.insert("insert", "\n"), "break")[1])
+                box.bind("<KP_Enter>", lambda e: (e.widget.insert("insert", "\n"), "break")[1])
+                box.bind("<Control-Return>", lambda e: (self._ok(), "break")[1])
+                box.bind("<Tab>", lambda e: (e.widget.tk_focusNext().focus_set(), "break")[1])
+                box.bind("<Shift-Tab>", lambda e: (e.widget.tk_focusPrev().focus_set(), "break")[1])
+                box.bind("<FocusIn>", lambda e, k=key: self._draw_sketch(k))
+                self.vars[key] = _TextVar(box)
                 r += 1
                 continue
 
@@ -2615,7 +2654,7 @@ class App(tk.Tk):
         coloured = has_colour_block(self.current_template())
         for i, row in enumerate(self.rows):
             colour = row.get("window_block_color", [0, 0, 100, 0])
-            values = [row.get(k, "") for k, _, _ in fields]
+            values = [str(row.get(k, "")).replace("\n", " / ") for k, _, _ in fields]
             values.append(self.copies_label(row))
             if coloured:
                 values.append(colour_name(colour))

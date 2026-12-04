@@ -423,3 +423,5 @@ Name for the copy:
 Make stickers with it
 Saved. It is ready to use in the sticker maker.
 Multiline
+Linked - one value for all four sides
+Unlinked - each side on its own

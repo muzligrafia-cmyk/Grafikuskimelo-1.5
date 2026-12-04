@@ -66,18 +66,29 @@ def choice_of(el, row, key_name="source"):
 
 
 def wrap_words(text, font, size, max_width_mm):
-    """Break text into lines no wider than max_width_mm, on spaces."""
-    words = str(text).split()
-    lines, current = [], ""
-    for word in words:
-        trial = (current + " " + word).strip()
-        if pdfmetrics.stringWidth(trial, font, size) / mm <= max_width_mm or not current:
-            current = trial
-        else:
-            lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
+    """Break text into lines no wider than max_width_mm, on spaces.
+
+    A line break typed by hand (Enter in the sticker window, or Alt+Enter in
+    a spreadsheet cell) always starts a new line; the wrapping happens
+    inside each typed line.
+    """
+    lines = []
+    paragraphs = str(text).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    for paragraph in paragraphs:
+        current = ""
+        broke = False
+        for word in paragraph.split():
+            trial = (current + " " + word).strip()
+            if pdfmetrics.stringWidth(trial, font, size) / mm <= max_width_mm or not current:
+                current = trial
+            else:
+                lines.append(current)
+                current = word
+        lines.append(current)          # an empty typed line stays an empty line
+    while lines and not lines[-1]:
+        lines.pop()                    # but nothing hangs at the end
+    while lines and not lines[0]:
+        lines.pop(0)
     return lines
 
 

@@ -258,6 +258,24 @@ def _soft(colour, amount=0.2):
     return (mix(r), mix(g), mix(b), 255)
 
 
+def _outline_icon(name, size, colour):
+    """The chain pictograms: Mate's own outlines (see linkicons.py), even-odd."""
+    import linkicons
+    from PIL import ImageChops, ImageColor
+    shapes = linkicons.LINKED if name == "link_on" else linkicons.UNLINKED
+    side = size * SS
+    mask = Image.new("1", (side, side), 0)
+    for flat in shapes:
+        one = Image.new("1", (side, side), 0)
+        ImageDraw.Draw(one).polygon([(flat[i] * side, flat[i + 1] * side)
+                                     for i in range(0, len(flat), 2)], fill=1)
+        mask = ImageChops.logical_xor(mask, one)
+    big = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    big.paste(Image.new("RGBA", (side, side), ImageColor.getrgb(colour) + (255,)),
+              (0, 0), mask.convert("L"))
+    return big.resize((size, size), Image.LANCZOS)
+
+
 def _draw(name, p, colour):
     soft = _soft(colour)
     if name == "home":
@@ -463,6 +481,8 @@ def _draw(name, p, colour):
 
 def pictogram_image(name, size=20, colour=TEXT):
     """The pictogram as a Pillow image (RGBA, transparent background)."""
+    if name in ("link_on", "link_off"):
+        return _outline_icon(name, size, colour)
     big = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
     draw = ImageDraw.Draw(big)
     _draw(name, _Pen(draw, size, colour), colour)

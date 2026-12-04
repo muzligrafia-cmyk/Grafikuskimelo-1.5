@@ -57,7 +57,7 @@ def new_cell():
         "style_key": None,         # column name for the switch; None = made from the field name
         "lines": 2,                # multiline only
         "first_word_break": False,
-        "padding": None,           # None = template default
+        "padding": None,           # None = template default; a number; or [top, right, bottom, left]
         "size_cap": None,
     }
 
@@ -304,11 +304,27 @@ def set_border(design, split_path, index, border):
 # compiling to a label-maker template
 # ---------------------------------------------------------------------------
 
+def pad_sides(design, cell):
+    """(top, right, bottom, left) padding in mm for a cell.
+
+    A cell's own padding is None (use the label's default), one number (all
+    four sides), or four values [top, right, bottom, left] where any may be
+    None to mean "the default" for that side.
+    """
+    default = float(design["padding"])
+    own = cell.get("padding")
+    if own is None:
+        return (default,) * 4
+    if isinstance(own, (int, float)):
+        return (float(own),) * 4
+    return tuple(default if v is None else float(v) for v in own)
+
+
 def auto_size(cell, box, design, lines=1):
     """Point size that fills the cell's height, capped if asked."""
     x, y, w, h = box
-    pad = design["padding"] if cell.get("padding") is None else cell["padding"]
-    inner_h = max(h - 2 * pad, 1.0)
+    pt, pr, pb, pl = pad_sides(design, cell)
+    inner_h = max(h - pt - pb, 1.0)
     # fit `lines` lines of caps plus the gaps between them
     per_line = inner_h / (lines + 0.35 * (lines - 1))
     cap_mm = per_line * 0.72
@@ -338,8 +354,8 @@ def compile(design):
         kind = cell["type"]
         if kind == "empty" and cell["style"] == "none":
             continue
-        pad = design["padding"] if cell.get("padding") is None else cell["padding"]
-        inner = (x + pad, y + pad, max(w - 2 * pad, 0.5), max(h - 2 * pad, 0.5))
+        pt, pr, pb, pl = pad_sides(design, cell)
+        inner = (x + pl, y + pt, max(w - pl - pr, 0.5), max(h - pt - pb, 0.5))
         name = cell.get("name") or ""
         key = field_key(cell, used) if kind in ("text", "multiline", "image", "artwork", "barcode") else None
         label = name or (key.replace("_", " ").capitalize() if key else "")

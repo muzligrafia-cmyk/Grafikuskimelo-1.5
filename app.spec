@@ -34,7 +34,7 @@ datas = [
 ]
 
 hiddenimports = [
-    "editor", "editor_model", "ui",
+    "editor", "editor_model", "ui", "linkicons",
     "pdfplumber", "pdfrw", "pikepdf", "pypdfium2", "zxingcpp",
     "svglib", "reportlab.graphics.barcode",
     "PIL._tkinter_finder",
