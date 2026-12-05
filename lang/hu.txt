@@ -423,3 +423,35 @@ A másolat neve:
 Matricák készítése vele
 Elmentve. Már használható a matricakészítőben.
 Többsoros
+Összekapcsolva - egy érték mind a négy oldalra
+Szétkapcsolva - minden oldal külön értéket kap
+Beállítások
+Élő matrica-előnézet
+Frissüljön gépelés közben
+Frissüljön, miután abbahagytam a gépelést
+Ha az előnézet lassúnak tűnik gépelés közben, válaszd a másodikat.
+Bezárás
+A munkád
+Munkám automatikus mentése
+A matricalistáról másolat készül a munkák mappába, amíg dolgozol - a dátummal és egy véletlenszerű azonosítóval a nevében -, így egy összeomlás vagy egy véletlenül bezárt ablak sem visz el semmit. A régi másolatok maguktól eltűnnek.
+Kérdezzen rá kilépéskor, ha vannak mentetlen matricák
+Automatikusan mentett munkák megmutatása
+Kilépés mentés nélkül?
+{n} matricád van, ami nincs elmentve munkaként, és PDF sem készült belőle.\n\nHa most kilépsz, elvesznek.
+Ne kérdezd többet
+Maradok
+Kilépek így is
+Munka mentése, aztán kilépés
+Visszavonva: {what}
+Újra megcsinálva: {what}
+Nincs mit visszavonni
+Visszavonás: {what}  (Ctrl+Z)
+Nincs mit újracsinálni
+Újracsinálás: {what}  (Ctrl+Y)
+matrica hozzáadása
+matrica módosítása
+matricák duplikálása
+{n} matrica eltávolítása
+matricák mozgatása
+táblázat importálása
+munka megnyitása
