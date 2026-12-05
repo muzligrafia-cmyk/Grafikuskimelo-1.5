@@ -306,3 +306,17 @@ delete that file to reset it.
 can be moved between computers along with the job file and will still work.
 
 **out** — where finished PDFs go by default.
+
+## Undo, autosave and quitting
+
+- **Undo / Redo** (the two arrows above the sticker list, or Ctrl+Z / Ctrl+Y)
+  step back through the last 50 changes to the list: add, change, duplicate,
+  remove, move, import a spreadsheet, open a job. Hover a button to see
+  exactly what it will undo.
+- **Autosave** is on by default. While you work, the list is copied into
+  `jobs/autosaves/` as `date_randomid.json`; open one with **Open job** like
+  any saved job. Copies older than 30 days are tidied away. Turn it off in
+  Settings (the gear, top right).
+- **Quitting** with stickers that were never saved as a job or made into a
+  PDF asks first (unless autosave already holds them). "Don't ask me again"
+  can be switched back on in Settings.

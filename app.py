@@ -9,6 +9,9 @@ Run with:  python app.py
 
 import os
 import re
+import copy
+import uuid
+import datetime
 import sys
 import json
 import glob
@@ -77,6 +80,7 @@ SHEET_DIR = os.path.join(APP_DIR, "sheets")
 TEMPLATE_DIR = os.path.join(APP_DIR, "templates")
 ASSET_DIR = os.path.join(APP_DIR, "assets")
 JOB_DIR = os.path.join(APP_DIR, "jobs")
+AUTOSAVE_DIR = os.path.join(JOB_DIR, "autosaves")
 OUT_DIR = os.path.join(APP_DIR, "out")
 
 FONTS = {
@@ -370,12 +374,43 @@ class SettingsDialog(CentredDialog):
             row=row, column=0, sticky="w", pady=(6, 0))
         row += 1
 
+        ttk.Label(body, text=T("Your work"), font=ui.font(10, "semibold")).grid(
+            row=row, column=0, sticky="w", pady=(18, 0))
+        row += 1
+        self.autosave_var = tk.BooleanVar(value=SETTINGS.get("autosave", True))
+        ttk.Checkbutton(body, text=T("Save my work automatically"), variable=self.autosave_var,
+                        command=self._work_chosen).grid(row=row, column=0, sticky="w", pady=(6, 0))
+        row += 1
+        ttk.Label(body, text=T("The sticker list is copied into the jobs folder as you work, under the date and a random id, so a crash or a closed window loses nothing. Old copies tidy themselves away."),
+                  foreground="#777", wraplength=320, justify="left").grid(
+            row=row, column=0, sticky="w", pady=(4, 0))
+        row += 1
+        self.confirm_var = tk.BooleanVar(value=SETTINGS.get("confirm_quit", True))
+        ttk.Checkbutton(body, text=T("Ask before quitting with unsaved stickers"),
+                        variable=self.confirm_var, command=self._work_chosen).grid(
+            row=row, column=0, sticky="w", pady=(10, 0))
+        row += 1
+        ttk.Button(body, text=T("Show autosaved jobs"), command=self._show_autosaves).grid(
+            row=row, column=0, sticky="w", pady=(10, 0))
+        row += 1
+
         ttk.Button(body, text=T("Close"), command=self.destroy).grid(
             row=row, column=0, sticky="e", pady=(18, 0))
         self.bind("<Escape>", lambda e: self.destroy())
         self.protocol("WM_DELETE_WINDOW", self.destroy)
         self._centre_on(app)
         self.grab_set()
+
+    def _work_chosen(self):
+        SETTINGS["autosave"] = bool(self.autosave_var.get())
+        SETTINGS["confirm_quit"] = bool(self.confirm_var.get())
+        save_settings(SETTINGS)
+        if SETTINGS["autosave"]:
+            self.app._queue_autosave()
+
+    def _show_autosaves(self):
+        os.makedirs(AUTOSAVE_DIR, exist_ok=True)
+        self.app._open_file(AUTOSAVE_DIR)
 
     def _delay_chosen(self):
         SETTINGS["preview_delay"] = self.delay_var.get()
@@ -384,6 +419,42 @@ class SettingsDialog(CentredDialog):
     def destroy(self):
         self.app.lang_switch = None
         super().destroy()
+
+
+class QuitDialog(CentredDialog):
+    """Asked on the way out when the sticker list has not been saved anywhere."""
+
+    def __init__(self, app, count):
+        super().__init__(app)
+        self.choice = None
+        self.title(T("Quit without saving?"))
+        self.resizable(False, False)
+        self.transient(app)
+        body = ttk.Frame(self, padding=20)
+        body.grid(row=0, column=0)
+        ttk.Label(body, text=T("You have {n} sticker(s) that have not been saved as a job or made into a PDF.\n\nIf you quit now they will be lost.").format(n=count),
+                  wraplength=380, justify="left").grid(row=0, column=0, columnspan=3, sticky="w")
+        self.dont_ask_var = tk.BooleanVar(value=False)
+        ttk.Checkbutton(body, text=T("Don't ask me again"), variable=self.dont_ask_var).grid(
+            row=1, column=0, columnspan=3, sticky="w", pady=(14, 0))
+        buttons = ttk.Frame(body)
+        buttons.grid(row=2, column=0, columnspan=3, sticky="e", pady=(16, 0))
+        ttk.Button(buttons, text=T("Stay"), command=lambda: self._pick(None)).pack(side="left", padx=4)
+        ttk.Button(buttons, text=T("Quit anyway"), command=lambda: self._pick("quit")).pack(side="left", padx=4)
+        ttk.Button(buttons, text=T("Save job, then quit"), style="Accent.TButton",
+                   command=lambda: self._pick("save")).pack(side="left", padx=4)
+        self.bind("<Escape>", lambda e: self._pick(None))
+        self.protocol("WM_DELETE_WINDOW", lambda: self._pick(None))
+        self._centre_on(app)
+        self.grab_set()
+
+    @property
+    def dont_ask(self):
+        return self.dont_ask_var.get()
+
+    def _pick(self, choice):
+        self.choice = choice
+        self.destroy()
 
 
 class _TextVar:
@@ -1878,6 +1949,11 @@ class App(tk.Tk):
         self.cut_var = None
         self.preview_image = None
         self.last_pdf = None
+        self._undo, self._redo, self._undoing = [], [], False
+        self._autosave_job = None
+        self._saved_key = None            # the list as last saved as a job / made into a PDF / opened
+        self._autosaved_key = None        # the list as last autosaved
+        self._new_autosave_name()
         self.screen = None
         self.step = STEP_PAPER
         self.sheet_confirmed = False
@@ -1917,6 +1993,10 @@ class App(tk.Tk):
         if self.broken:
             self.after(400, self.report_broken)
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
+        for seq in ("<Control-z>", "<Control-Z>"):
+            self.bind_all(seq, self._key_undo)
+        for seq in ("<Control-y>", "<Control-Y>"):
+            self.bind_all(seq, lambda e: self._key_undo(e, redo=True))
         self.show(start)
         if screen:
             screen.finish()
@@ -2114,6 +2194,22 @@ class App(tk.Tk):
     def quit_app(self):
         if not self.editor.can_leave():
             return
+        if self._autosave_job is not None:                 # don't lose the last second of work
+            try:
+                self.after_cancel(self._autosave_job)
+            except tk.TclError:
+                pass
+            self._autosave_now()
+        if SETTINGS.get("confirm_quit", True) and self._has_unsaved_work():
+            dialog = QuitDialog(self, len(self.rows))
+            self.wait_window(dialog)
+            if dialog.choice is None:
+                return
+            if dialog.choice == "save" and not self.save_job():
+                return
+            if dialog.dont_ask:
+                SETTINGS["confirm_quit"] = False
+                save_settings(SETTINGS)
         self.destroy()
 
     def toast(self, text, kind="success"):
@@ -2450,6 +2546,14 @@ class App(tk.Tk):
             b = ui.icon_button(tools, picto, tip, cmd)
             b.pack(side="left", padx=1)
             self.row_buttons.append(b)
+        tk.Frame(tools, background=ui.BORDER, width=1).pack(side="left", fill="y", padx=8, pady=4)
+        self.undo_button = ui.icon_button(tools, "undo", "", self.undo)
+        self.undo_button.pack(side="left", padx=1)
+        self.redo_button = ui.icon_button(tools, "redo", "", self.redo)
+        self.redo_button.pack(side="left", padx=1)
+        self._undo_tip = ui.Tooltip(self.undo_button, "")
+        self._redo_tip = ui.Tooltip(self.redo_button, "")
+        self._paint_undo()
         tk.Frame(left, background=ui.BORDER, height=1).grid(row=1, column=0, sticky="we")
 
         # the table
@@ -2892,6 +2996,144 @@ class App(tk.Tk):
     def _rows_changed(self):
         self.last_pdf = None
         self._clear_result()
+        self._queue_autosave()
+
+    # -- undo / redo of the sticker list -------------------------------------------------
+    UNDO_DEPTH = 50
+
+    def _snapshot(self, whole_job=False):
+        """The list as it is now. For a whole job (open a job replaces the
+        paper and design too) the paper, design and print options come along."""
+        snap = {"rows": copy.deepcopy(self.rows), "job": None}
+        if whole_job:
+            try:
+                snap["job"] = copy.deepcopy(self.job_dict())
+            except Exception:
+                snap["job"] = None
+        return snap
+
+    def _remember(self, what, whole_job=False):
+        """Call just before changing the list, so the change can be undone."""
+        if self._undoing:
+            return
+        self._undo.append((what, self._snapshot(whole_job)))
+        del self._undo[:-self.UNDO_DEPTH]
+        self._redo.clear()
+        self._paint_undo()
+
+    def undo(self):
+        self._step(self._undo, self._redo, T("Undone: {what}"))
+
+    def redo(self):
+        self._step(self._redo, self._undo, T("Redone: {what}"))
+
+    def _step(self, source, target, message):
+        if not source:
+            return
+        what, snap = source.pop()
+        target.append((what, self._snapshot(whole_job=snap["job"] is not None)))
+        del target[:-self.UNDO_DEPTH]
+        self._undoing = True
+        try:
+            if snap["job"] is not None:
+                self.open_job_data(snap["job"])
+            else:
+                self.rows = snap["rows"]
+                self._rows_changed()
+                self.refresh_table()
+        finally:
+            self._undoing = False
+        self._paint_undo()
+        self.toast(message.format(what=what))
+
+    def _paint_undo(self):
+        for button, tip, stack, nothing, doing in (
+                (self.undo_button, self._undo_tip, self._undo, T("Nothing to undo"), T("Undo: {what}  (Ctrl+Z)")),
+                (self.redo_button, self._redo_tip, self._redo, T("Nothing to redo"), T("Redo: {what}  (Ctrl+Y)"))):
+            if stack:
+                button.state(["!disabled"])
+                tip.text = doing.format(what=stack[-1][0])
+            else:
+                button.state(["disabled"])
+                tip.text = nothing
+
+    def _key_undo(self, event, redo=False):
+        """Ctrl+Z / Ctrl+Y for the list - but a text box keeps its own undo."""
+        widget = event.widget
+        try:
+            if widget.winfo_toplevel() is not self or self.screen != "stickers":
+                return None
+        except tk.TclError:
+            return None
+        if isinstance(widget, (tk.Entry, tk.Text, ttk.Entry, ttk.Combobox, ttk.Spinbox)):
+            return None
+        (self.redo if redo else self.undo)()
+        return "break"
+
+    # -- keeping work safe ---------------------------------------------------------------
+    def _state_key(self):
+        return json.dumps(self.rows, sort_keys=True, default=str)
+
+    def _mark_saved(self):
+        """Saved as a job, made into a PDF, or just opened: nothing to lose."""
+        self._saved_key = self._state_key()
+
+    def _new_autosave_name(self):
+        """Each piece of work gets its own autosave file: date + a random id."""
+        self._autosave_name = "{}_{}.json".format(datetime.date.today().isoformat(),
+                                                  uuid.uuid4().hex[:6])
+        self._autosaved_key = None
+
+    def _queue_autosave(self):
+        if not SETTINGS.get("autosave", True) or not self.rows:
+            return
+        if self._autosave_job is not None:
+            try:
+                self.after_cancel(self._autosave_job)
+            except tk.TclError:
+                pass
+        self._autosave_job = self.after(1500, self._autosave_now)
+
+    def _autosave_now(self):
+        self._autosave_job = None
+        if not SETTINGS.get("autosave", True) or not self.rows:
+            return
+        try:
+            data = self.job_dict()
+        except Exception:
+            return                        # no paper or design chosen yet: nothing to describe
+        data["autosaved"] = datetime.datetime.now().isoformat(timespec="seconds")
+        try:
+            os.makedirs(AUTOSAVE_DIR, exist_ok=True)
+            path = os.path.join(AUTOSAVE_DIR, self._autosave_name)
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            os.replace(path + ".tmp", path)
+            self._autosaved_key = self._state_key()
+            self._prune_autosaves()
+        except OSError:
+            log.exception("autosave failed")
+
+    def _prune_autosaves(self, keep_days=30, keep_files=100):
+        """Old autosaves would pile up for ever; drop the very old and the surplus."""
+        try:
+            files = [os.path.join(AUTOSAVE_DIR, n) for n in os.listdir(AUTOSAVE_DIR)
+                     if n.endswith(".json") and n != self._autosave_name]
+            files.sort(key=os.path.getmtime, reverse=True)
+            cutoff = datetime.datetime.now().timestamp() - keep_days * 86400
+            for i, path in enumerate(files):
+                if i >= keep_files - 1 or os.path.getmtime(path) < cutoff:
+                    os.remove(path)
+        except OSError:
+            pass
+
+    def _has_unsaved_work(self):
+        if not self.rows:
+            return False
+        key = self._state_key()
+        if key == self._saved_key:
+            return False
+        return not (SETTINGS.get("autosave", True) and key == self._autosaved_key)
 
     def add_row(self):
         if not self.current_template():
@@ -2901,6 +3143,7 @@ class App(tk.Tk):
                            template=self.current_template())
         self.wait_window(dialog)
         if dialog.result:
+            self._remember(T("add a sticker"))
             self.rows.append(dialog.result)
             self._rows_changed()
             self.refresh_table()
@@ -2916,6 +3159,7 @@ class App(tk.Tk):
                            template=self.current_template())
         self.wait_window(dialog)
         if dialog.result:
+            self._remember(T("change a sticker"))
             self.rows[i] = dialog.result
             self._rows_changed()
             self.refresh_table()
@@ -2926,8 +3170,9 @@ class App(tk.Tk):
         chosen = self.selected_indices()
         if not chosen:
             return
-        copies = [dict(self.rows[i]) for i in chosen]
+        copies = [copy.deepcopy(self.rows[i]) for i in chosen]
         at = chosen[-1] + 1
+        self._remember(T("duplicate stickers"))
         self.rows[at:at] = copies
         self._rows_changed()
         self.refresh_table()
@@ -2940,6 +3185,7 @@ class App(tk.Tk):
         if len(chosen) > 1 and not messagebox.askyesno(
                 T("Remove stickers?"), T("Remove the {n} selected stickers?").format(n=len(chosen))):
             return
+        self._remember(T("remove {n} sticker(s)").format(n=len(chosen)))
         for i in reversed(chosen):
             del self.rows[i]
         self._rows_changed()
@@ -2956,6 +3202,7 @@ class App(tk.Tk):
             return
         if direction > 0 and chosen[-1] == len(self.rows) - 1:
             return
+        self._remember(T("move stickers"))
         block = [self.rows[i] for i in chosen]
         rest = [r for i, r in enumerate(self.rows) if i not in set(chosen)]
         at = chosen[0] + direction
@@ -3188,6 +3435,8 @@ class App(tk.Tk):
                 T("Replace current stickers?"),
                 T("This will replace the {n} sticker(s) already listed.\n\nContinue?").format(n=len(self.rows))):
             return
+        self._remember(T("import a spreadsheet"))
+        self._new_autosave_name()
         self.rows = imported
         self._rows_changed()
         self.refresh_table()
@@ -3305,6 +3554,7 @@ class App(tk.Tk):
         remember_dir("job", path)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(self.job_dict(), f, indent=2, ensure_ascii=False)
+        self._mark_saved()
         log.info("job saved: %s (%d stickers)", path, len(self.rows))
         self.toast(T("Saved  {name}").format(name=os.path.basename(path)))
         return True
@@ -3366,6 +3616,10 @@ class App(tk.Tk):
         # A job names its paper and template by id. If either has been
         # renamed or deleted since, say so - silently leaving whatever was
         # already selected would print the job at the wrong size.
+        if not self._undoing:
+            if self.rows:
+                self._remember(T("open a job"), whole_job=True)
+            self._new_autosave_name()
         missing = []
 
         wanted_sheet = job.get("sheet")
@@ -3407,6 +3661,8 @@ class App(tk.Tk):
         self._toggle_advanced(force=self._options_changed_from_default())
         self.rows = job.get("rows", [])
         self._rows_changed()
+        if not self._undoing:
+            self._mark_saved()            # a job just opened is, by definition, saved
         self._remember_choice()
         self._rebuild_columns()
         self.show("stickers")
@@ -3581,6 +3837,7 @@ class App(tk.Tk):
                  self.mode_key())
 
         self.last_pdf = path
+        self._mark_saved()
         self._paint_stepper()
         self._clear_result()
         self.result_banner = ui.Banner(

@@ -431,3 +431,27 @@ Update as I type
 Update a moment after I stop typing
 If the preview feels slow while you type, pick the second one.
 Close
+Your work
+Save my work automatically
+The sticker list is copied into the jobs folder as you work, under the date and a random id, so a crash or a closed window loses nothing. Old copies tidy themselves away.
+Ask before quitting with unsaved stickers
+Show autosaved jobs
+Quit without saving?
+You have {n} sticker(s) that have not been saved as a job or made into a PDF.\n\nIf you quit now they will be lost.
+Don't ask me again
+Stay
+Quit anyway
+Save job, then quit
+Undone: {what}
+Redone: {what}
+Nothing to undo
+Undo: {what}  (Ctrl+Z)
+Nothing to redo
+Redo: {what}  (Ctrl+Y)
+add a sticker
+change a sticker
+duplicate stickers
+remove {n} sticker(s)
+move stickers
+import a spreadsheet
+open a job
